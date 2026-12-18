@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>寻鲜 · 选品工作台</title>
+<style>
+/* Shell, navigation and product tokens adapted from the local ZP Workbench ui-refresh.css. */
+:root {
+  --font-ui:
+    'Inter Variable', 'Noto Sans SC Variable', 'Segoe UI Variable', 'Segoe UI', 'PingFang SC',
+    'Microsoft YaHei UI', sans-serif;
+  --font-display:
+    'Inter Variable', 'Noto Sans SC Variable', 'Segoe UI Variable', 'Segoe UI', 'PingFang SC',
+    'Microsoft YaHei UI', sans-serif;
+  --bg: #0b0b0c;
+  --bg-elevated: #111113;
+  --rail: #0f0f11;
+  --panel: #17171a;
+  --panel-raised: #1c1c1f;
+  --panel-hover: #242428;
+  --panel-active: #2c2c30;
+  --line: #303036;
+  --line-strong: #45454b;
+  --text: #f5f5f7;
+  --text-secondary: #b3b3ba;
+  --text-tertiary: #8b8b93;
+  --accent: #0a84ff;
+  --accent-strong: #3395ff;
+  --accent-soft: #102c47;
+  --accent-contrast: #ffffff;
+  --focus: var(--accent);
+  --success: #30d158;
+  --success-soft: #10351f;
+  --warning: #ff9f0a;
+  --danger: #ff453a;
+  --info: #0a84ff;
+  --file-document: #0a84ff;
+  --file-pdf: #ff453a;
+  --file-sheet: #30d158;
+  --file-slides: #ff9f0a;
+  --file-image: #bf5af2;
+  --file-archive: #ffd60a;
+  --file-code: #7d7aff;
+  --schedule-tone-blue-bg: #12304d;
+  --schedule-tone-blue-border: #2c6fa7;
+  --schedule-tone-green-bg: #15372a;
+  --schedule-tone-green-border: #328b59;
+  --schedule-tone-orange-bg: #3d2b15;
+  --schedule-tone-orange-border: #a66d20;
+  --schedule-tone-indigo-bg: #252a52;
+  --schedule-tone-indigo-border: #5d65b2;
+  --glass-surface: color-mix(in srgb, var(--panel-raised) 86%, transparent);
+  --glass-surface-hover: color-mix(in srgb, var(--panel-hover) 90%, transparent);
+  --glass-border: color-mix(in srgb, var(--text) 13%, transparent);
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 7%);
+  --material-subtle: color-mix(in srgb, var(--text) 6%, transparent);
+  --material-subtle-hover: color-mix(in srgb, var(--text) 10%, transparent);
+  --surface-shadow: 0 1px 2px rgb(0 0 0 / 20%);
+  --surface-shadow-hover: 0 8px 24px rgb(0 0 0 / 22%);
+  --scrollbar-thumb: #4d4d55;
+  --scrollbar-thumb-hover: #6b6b74;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --control-height: 40px;
+  --sidebar-width: 236px;
+  --topbar-height: 72px;
+  --motion-fast: 140ms;
+  --motion-base: 200ms;
+  --motion-slow: 280ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.08, 0.64, 1);
+}
+
+body[data-theme='light'] {
+  --bg: #f5f5f7;
+  --bg-elevated: #fafafa;
+  --rail: #fbfbfc;
+  --panel: #ffffff;
+  --panel-raised: #f6f6f8;
+  --panel-hover: #efeff2;
+  --panel-active: #e6e6ea;
+  --line: #e2e2e6;
+  --line-strong: #c8c8cf;
+  --text: #151518;
+  --text-secondary: #5f5f67;
+  --text-tertiary: #85858d;
+  --accent: #0071e3;
+  --accent-strong: #0066cc;
+  --accent-soft: #e8f2ff;
+  --accent-contrast: #ffffff;
+  --focus: var(--accent);
+  --success: #34c759;
+  --success-soft: #e3f7e9;
+  --warning: #ff9500;
+  --danger: #ff3b30;
+  --info: #007aff;
+  --file-document: #007aff;
+  --file-pdf: #ff3b30;
+  --file-sheet: #34c759;
+  --file-slides: #ff9500;
+  --file-image: #af52de;
+  --file-archive: #d9a400;
+  --file-code: #5856d6;
+  --schedule-tone-blue-bg: #e8f2ff;
+  --schedule-tone-blue-border: #b5d4f5;
+  --schedule-tone-green-bg: #e8f7ed;
+  --schedule-tone-green-border: #acd9bb;
+  --schedule-tone-orange-bg: #fff2df;
+  --schedule-tone-orange-border: #efc27b;
+  --schedule-tone-indigo-bg: #eeeeff;
+  --schedule-tone-indigo-border: #c2c4f0;
+  --glass-surface: color-mix(in srgb, var(--panel-raised) 84%, transparent);
+  --glass-surface-hover: color-mix(in srgb, var(--panel-hover) 90%, transparent);
+  --glass-border: color-mix(in srgb, var(--text) 10%, transparent);
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 78%);
+  --material-subtle: color-mix(in srgb, var(--text) 5%, transparent);
+  --material-subtle-hover: color-mix(in srgb, var(--text) 8%, transparent);
+  --surface-shadow: 0 1px 2px rgb(17 17 20 / 4%);
+  --surface-shadow-hover: 0 8px 24px rgb(17 17 20 / 8%);
+  --scrollbar-thumb: #b8b8c0;
+  --scrollbar-thumb-hover: #8f8f98;
+}
+*{box-sizing:border-box}body{margin:0;font:14px/1.55 var(--font-ui);background:var(--bg);color:var(--text);--muted:var(--text-secondary);--ok:#299961;--warn:#cc7e22;--border:1px solid var(--line);--rail-w:var(--sidebar-width);--height:72px;color-scheme:dark}body[data-theme=light]{color-scheme:light;--ok:#147753;--warn:#9a5508}
+button,select,input,textarea{font:inherit;color:inherit;min-width:0}button,a,select{cursor:pointer}button{border:none;background:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;padding:0;border-radius:8px}button:hover{background:var(--panel-hover)}a{color:var(--accent-strong);text-decoration:none}a:hover{text-decoration:underline}
+button:focus-visible,a:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+h1,h2,h3,p{margin:0}h1{font-size:22px;font-weight:650;letter-spacing:-.03em}h2{font-size:18px;font-weight:620;line-height:1.45}h3{font-size:14px;font-weight:620}
+small,.minor,.meta,.caption,.footline{font-size:12px;color:var(--muted)}.ic{height:17px;width:17px;stroke:currentColor;stroke-width:1.85;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-3px}
+.row,.between,.flex,.tools,.topbar,.brand,.nav-item,.status{display:flex;align-items:center;gap:9px}.between,.topbar{justify-content:space-between}.cut{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.grow{flex:1;min-width:0}
+#app{height:100dvh;display:grid;grid-template-columns:var(--rail-w) minmax(0,1fr);background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--text) 5%,transparent) 1px,transparent 0)0 0/24px 24px,var(--bg)}
+.sidebar{display:grid;grid-template-rows:var(--height) minmax(0,1fr) auto;background:color-mix(in srgb,var(--rail) 96%,var(--bg));border-right:var(--border);min-width:0}
+.brand,.topbar{height:var(--height);border-bottom:var(--border);padding:0 20px}.brand-wordmark{font:800 30px/1.25 var(--font-display);min-width:39px;letter-spacing:-.09em;background:linear-gradient(105deg,#ff6b6b,#e7b321 20%,#21b884 41%,#4693ef 63%,#c084fc 83%,#ff6b6b);background-clip:text;color:transparent;padding:0 2px 4px 0}
+.brand-copy{display:grid;gap:0}.brand-copy strong{font-size:15px;font-weight:660}.brand-copy small{letter-spacing:.02em}
+#nav{padding:4px 12px;overflow:auto}.nav-label{margin:22px 10px 7px;font-size:12px;color:var(--muted);font-weight:530}.nav-item{height:40px;text-align:left;justify-content:start;gap:11px;width:100%;padding:0 12px;margin:3px 0;font-size:14px;font-weight:500}
+.nav-item .ic{color:var(--muted);width:18px;height:18px}.nav-item.active,.primary,.primary:hover{background:var(--accent);color:var(--accent-contrast);box-shadow:inset 0 1px 0 rgb(255 255 255 / 14%),0 1px 2px rgb(0 0 0 / 10%)}.nav-item.active .ic{color:inherit}.nav-item em{margin-left:auto;font-size:12px;font-style:normal;font-weight:540;font-variant-numeric:tabular-nums;opacity:.83}
+.sidebar-foot{padding:14px 16px 20px;border-top:var(--border)}.sidebar-foot .row{justify-content:space-between;margin-top:10px}.status{color:var(--muted);font-size:12px;line-height:1.8}.dot{height:7px;width:7px;display:inline-block;flex:none;background:currentColor;border-radius:50%;margin-right:6px}.ok{color:var(--ok)}.caution{color:var(--warn)}
+main{min-width:0;min-height:0;display:grid;grid-template-rows:var(--height) auto minmax(0,1fr)}
+.topbar{padding:0 24px;gap:16px;background:color-mix(in srgb,var(--bg) 94%,var(--panel))}.titleblock{display:flex;align-items:baseline;gap:14px;min-width:0}.toolbar{display:flex;gap:8px}.btn,.tiny{border-radius:9px;height:36px;padding:0 13px;border:var(--border);background:var(--panel);font-size:13px;font-weight:520}.btn.primary{border-color:transparent;background:var(--accent)}.btn.primary:hover{background:var(--accent-strong)}.tiny{width:36px;padding:0;flex:none}.textbtn{font-size:13px;color:var(--accent-strong);padding:4px 5px}
+.tools{padding:17px 24px 15px;gap:9px}.tools:empty{display:none}.sel,.search{display:flex;align-items:center;position:relative;min-width:0;border:var(--border);background:var(--panel);border-radius:9px;font-size:13px;height:39px}
+.search{color:var(--muted);padding:0 12px;gap:9px;flex:1;min-width:120px}.search input{color:var(--text);background:none;border:none;outline:none;width:100%}.search:focus-within{border-color:var(--accent)}input::placeholder{color:var(--muted)}
+.sel select{appearance:none;background:none;border:none;border-radius:8px;padding:0 32px 0 12px;height:100%;max-width:183px}.sel .ic{position:absolute;right:9px;pointer-events:none;width:14px}.sel option{color:var(--text);background:var(--panel)}.sel.chosen{color:var(--accent-strong)}.tools .tiny{width:38px;height:39px}
+.workbench-canvas{border:var(--border);border-radius:var(--radius-lg);box-shadow:var(--surface-shadow);background:var(--panel);margin:0 24px 19px;overflow:hidden;min-height:0}
+.canvas-split{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(358px,1fr);height:100%}.canvas-column{min-width:0;min-height:0;display:flex;flex-direction:column}
+#sortbar{min-height:58px;border-bottom:var(--border);padding:10px 16px}.segments{display:flex;align-items:center;background:var(--panel-raised);padding:3px;border-radius:9px;gap:2px;overflow:auto;scrollbar-width:thin}.segments button{white-space:nowrap;height:29px;flex:1;padding:0 9px;color:var(--muted);font-size:13px}.segments .on{background:var(--panel);color:var(--text);font-weight:570;box-shadow:0 1px 4px #0002}.segments b{font-size:12px;font-weight:480;font-variant-numeric:tabular-nums}
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(100px,.95fr) 92px 25px;align-items:center;gap:10px;padding:0 15px}.labels{height:36px;flex:none;color:var(--muted);font-size:12px;border-bottom:var(--border)}.entry{min-height:79px;position:relative;cursor:pointer;outline-offset:-2px}.entry:after{position:absolute;content:'';bottom:0;left:14px;right:14px;height:1px;background:var(--line)}.entry:hover{background:var(--panel-hover)}
+.entry.selected{background:var(--accent-soft);box-shadow:inset 3px 0 var(--accent)}.entry.selected:after{background:none}.entry div{min-width:0}.entry h3{font-size:14px;line-height:1.65}.entry p{font-size:12px;color:var(--muted);margin-top:3px}.entry .field{font-size:13px;font-weight:500}.entry .tag{font-size:12px;font-weight:550}
+.mark{height:32px;width:26px;color:var(--muted)}.mark:hover{color:var(--accent)}.saved,.saved .ic{color:var(--accent-strong)}.mark.saved .ic{fill:var(--accent-soft)}
+#rows{overflow:auto;flex:1;scrollbar-width:thin;scrollbar-color:var(--scrollbar-thumb) transparent}.footline{border-top:var(--border);padding:10px 16px;line-height:20px}
+#panel{border-left:var(--border);overflow:auto;min-width:0;min-height:0;scrollbar-width:thin;scrollbar-color:var(--scrollbar-thumb) transparent}
+.detailtop{padding:20px 22px 16px}.detailtop h2{font-size:21px;line-height:1.5;margin:9px 0 3px;overflow-wrap:anywhere}.detailtop .title{font-size:14px;color:var(--muted)}
+.detailtop .smallcap{font-size:12px;font-weight:550;letter-spacing:.02em}.detailtop .smallcap .ic{width:16px}.detailtop .grade{font-size:13px;color:var(--muted)}
+.geo{padding:6px 0 0 24px;font-size:12px;color:var(--muted)}.location{margin-top:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;line-height:1.7}.location>.ic{color:var(--accent)}.location small{margin-left:auto}
+.section{border-top:var(--border);margin:0 22px;padding:16px 0}.section h3{margin-bottom:9px}.section>p{font-size:13px;line-height:1.75}.section>p+p{margin-top:6px}.action{padding:12px 14px;background:var(--panel-raised);border-radius:10px;margin:0 22px 17px;font-size:13px;line-height:1.75}.action h3{font-size:13px;margin-bottom:3px}.action h3 .ic{color:var(--accent);margin-right:6px}.proof{margin:14px 0 2px;padding-left:13px;border-left:2px solid var(--line-strong)}.proof:first-of-type{margin-top:8px}
+.proof p{font-size:14px;line-height:1.75;margin:5px 0 6px;overflow-wrap:anywhere}.proof a{font-size:12px}.proof .minor{font-size:12px}.proof b{font-size:13px;font-weight:600}.proof a .ic,.linkline .ic{width:14px;height:14px}
+mark{color:var(--accent-strong);font-weight:570;background:none}.proof+.proof{margin-top:18px}.linkline{padding:8px 0;font-size:13px;display:block}.linkline small{display:block;margin-top:3px}
+#panel .actions{display:flex;gap:8px;align-items:center;padding:13px 19px;background:var(--panel);border-top:var(--border);position:sticky;bottom:0}.actions a,.actions .btn{display:flex;align-items:center;justify-content:center;gap:6px;flex:1}.actions .btn.saved{color:var(--accent-strong)}
+.tags{display:flex;flex-wrap:wrap;gap:7px}.tags button{padding:5px 9px;background:var(--panel-raised);white-space:normal;text-align:left;font-size:13px}.tags button:hover{background:var(--panel-hover)}
+.notice{color:var(--warn);font-size:13px;line-height:1.6}.empty{padding:64px 18px;display:grid;justify-items:center;gap:10px;color:var(--muted);text-align:center}.empty p{font-size:13px}
+#logpage{height:100%;overflow:auto;padding:20px 24px}#logpage .lab{font-size:13px;line-height:1.7}.funnel{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.funnel strong{font-size:25px;font-variant-numeric:tabular-nums;font-weight:640}.funnel p{font-weight:570}
+#rtabs{margin:20px 0 12px}#scanbox{margin-bottom:12px}.rt{display:grid;grid-template-columns:2fr 1.05fr .95fr 1.1fr;font-size:13px;gap:14px;padding:13px 4px;border-bottom:var(--border);align-items:center;overflow-wrap:anywhere;content-visibility:auto;contain-intrinsic-size:auto 55px}.rt.header{color:var(--muted);font-size:12px}.rt div:first-child a{color:var(--text)}.rt a:hover{color:var(--accent-strong)}
+dialog{border:var(--border);border-radius:16px;width:min(470px,94vw);color:var(--text);background:var(--panel);box-shadow:0 24px 84px #0003;padding:22px}dialog::backdrop,.veil{background:#11141b55}dialog h3{margin:19px 0 8px}dialog .row{margin-top:12px}dialog p{font-size:13px;color:var(--muted)}.wide{width:100%;margin-top:8px}textarea{width:100%;height:136px;resize:vertical;background:var(--panel-raised);border:var(--border);border-radius:9px;padding:10px;margin:10px 0}#toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);color:var(--panel);background:var(--text);padding:10px 19px;box-shadow:var(--surface-shadow-hover);border-radius:10px;font-size:13px;z-index:55}#toast:empty,.mobile,.veil,.closeMobile,[hidden]{display:none!important}
+@media(max-width:1340px){body{--rail-w:205px}.tools,.topbar{padding-inline:16px}.workbench-canvas{margin-inline:16px}.cols{grid-template-columns:minmax(0,1fr) minmax(96px,.76fr) 80px 22px;gap:8px;padding:0 12px}.titleblock{gap:10px}.sel select{max-width:142px}.detailtop{padding:17px}.section{margin:0 17px}.action{margin-inline:17px}}
+@media(max-width:1160px){body{--rail-w:172px}.brand{padding:0 12px;gap:6px}.brand-copy strong{font-size:14px}.brand-copy small{font-size:11px}.brand-wordmark{font-size:24px;min-width:30px}.nav-item{padding:0 9px}.tools{flex-wrap:wrap}.sel select{max-width:132px}.tools .search{min-width:176px}.sidebar-foot{padding:12px}.caption{display:none}.canvas-split{grid-template-columns:minmax(0,1fr) minmax(345px,.94fr)}#sortbar{padding:10px}.segments button{padding:0 6px}}
+@media(max-width:1030px){body{--height:62px}.canvas-split{display:block}.canvas-column{height:100%}#panel{display:none}.mobileView #panel{display:block;position:fixed;z-index:21;background:var(--panel);inset:0 0 0 auto;width:min(476px,100%)}.mobileView .veil{display:block!important;position:fixed;inset:0;z-index:19}.closeMobile{display:inline-flex!important}.cols{grid-template-columns:minmax(0,1fr) minmax(114px,.8fr) 88px 30px}.tools .search{flex-basis:100%}.tools .sel{flex:1}.sel select{max-width:none;width:100%}.tools{padding-block:10px}.nav-item{font-size:13px}.toolbar .btn{padding-inline:10px}}
+@media(max-width:760px){body{--height:54px;--rail-w:0}#app{display:flex;flex-direction:column}.sidebar{flex:none;display:block;border:0;border-bottom:var(--border)}.nav-label,.brand,.sidebar-foot,.nav-item .ic{display:none}#nav{display:flex;gap:2px;padding:6px 9px;overflow:auto}.nav-item{margin:0;padding:0 9px;gap:5px;height:33px;flex:none;width:auto}.nav-item em{margin:0}
+main{flex:1}.topbar{padding:0 12px}.titleblock h1{font-size:18px}.tools{padding:8px 10px;gap:6px}.sel select{font-size:12px;padding:0 20px 0 7px}.sel .ic{right:5px;width:12px}.tools .tiny{width:29px}.toolbar .btn{font-size:12px;height:32px;padding:0 9px}.toolbar .tiny{height:32px;width:32px}.micro,.notmobile{display:none}.workbench-canvas{margin:0 9px 10px;border-radius:12px}.mobile{display:inline-flex!important}
+.cols{grid-template-columns:minmax(0,1fr) minmax(78px,.75fr) 66px 23px;padding-inline:9px;gap:6px}.entry{min-height:72px}.entry h3,.entry .field{font-size:13px}.entry .tag,.entry p{font-size:12px}
+#sortbar{padding:8px 9px;min-height:49px}.segments button{font-size:12px}.rt{grid-template-columns:1fr 1fr;gap:4px}.rt.header{display:none}.rt>div:first-child{grid-column:1/-1}.funnel{grid-template-columns:1fr 1fr}#logpage{padding:14px}.footline{padding:6px 10px}.tools .sel{height:34px}.tools .search{height:34px}.tools .tiny{height:34px}.tools .sel:nth-last-of-type(1){display:none}.labels{height:31px}#rows{overflow-x:hidden}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body data-theme="light">
+<!--ICONS-->
+<div id="app"><aside class="sidebar">
+<div class="brand"><div class="brand-wordmark" aria-hidden="true">zp</div><div class="brand-copy"><strong>ZP Workbench</strong><small>寻鲜 · 选品工作台</small></div></div>
+<nav id="nav" class="nav" aria-label="主导航"></nav>
+<div class="sidebar-foot" id="foot"></div></aside>
+<main>
+<div class="topbar"><div class="titleblock"><h1 id="pageTitle"></h1><span class="caption cut" id="desc"></span></div><div class="toolbar" id="bar"></div></div>
+<div class="tools" id="filters"></div>
+<section class="workbench-canvas"><div class="canvas-split" id="split"><div class="canvas-column">
+<div id="sortbar"></div><div class="cols labels" id="labels"></div><div id="rows"></div><div class="footline between" id="bottom"></div>
+</div>
+<aside id="panel" aria-label="原文和产地证据"></aside></div>
+<div id="logpage" hidden><div id="overview"></div><div id="rtabs"></div><div id="scanbox"></div><div id="records"></div></div></section></main></div>
+<div class="veil" data-act="close"></div><div role="status" id="toast"></div><dialog id="dialog" aria-labelledby="dtit"></dialog><input id="restore" type="file" accept=".json" hidden>
+<script>
+const D=/*PAYLOAD*/null
+const $=s=>document.getElementById(s), S=D.stats, items=D.items.filter(a=>a.status==='lead'), byId=new Map(items.map(x=>[x.id,x])), feedName=Object.fromEntries(D.feeds.map(x=>[x.key,x.name]))
+const topics=['采收上市','风味与贮藏','产销动态','天气与物候','市场行情','产地观察']
+const esc=s=>String(s??'').replace(/[&"'<>]/g,c=>({'&':'&amp;','"':'&quot;',"'":'&#39;','<':'&lt;','>':'&gt;'}[c]))
+const icon=n=>'<svg class="ic" aria-hidden="true"><use href="#i'+n+'"/></svg>'
+const click=(act,body,cls='',title='',id='')=>'<button type="button" class="'+cls+'" data-act="'+act+'"'+(id?' data-id="'+esc(id)+'"':'')+(title?' title="'+esc(title)+'" aria-label="'+esc(title)+'"':'')+'>'+body+'</button>'
+const ext=(url,title,cls='ext')=>/^https:\/\//i.test(url)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'" class="'+cls+'">'+title+icon('ArrowUpRight')+'</a>':title
+const stamp=s=>s.slice(0,16).replace('T',' ').replaceAll('-','.')
+const uniq=a=>Array.from(new Set(a)).sort((a,b)=>a.localeCompare(b,'zh-CN'))
+const dateNow=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Shanghai'}), dayGap=(a,b)=>Math.round((Date.parse(a)-Date.parse(b))/86400000)
+const stale=dayGap(dateNow,D.referenceDate)>0, age=x=>Math.max(0,dayGap(dateNow,x.published))
+const badge=k=>'<span class="flag f'+topics.indexOf(k)+'"><i></i>'+k+'</span>'
+const option=(id,label,values,value,cls='')=>'<label class="sel '+cls+((value&&cls!=='light')?' chosen':'')+'"><select id="'+id+'" aria-label="'+label+'">'+values.map(t=>{let [v,b]=Array.isArray(t)?t:[t,t];return '<option '+(value===v?'selected ':'')+'value="'+esc(v)+'">'+esc(b)+'</option>'}).join('')+'</select>'+icon('ChevronDown')+'</label>'
+function findbox(id,value,placeholder){return '<label class="search">'+icon('Search')+'<input type="search" id="'+id+'" autocomplete="off" value="'+esc(value)+'" placeholder="'+placeholder+'" aria-label="'+placeholder+'"></label>'}
+function empty(t,p='',button=''){return '<div class="empty">'+icon('Inbox')+'<h3>'+t+'</h3><p>'+p+'</p>'+button+'</div>'}
+const mobile=window.matchMedia('(max-width:1030px)')
+const initial=()=>({q:'',region:'',period:'',topic:'',family:'',via:'',stage:''})
+let f=initial(), tab='view',report='feeds',reportQ='',focus='',visible=[],picks=new Map(),timer,backTo=null
+const viaLabel=x=>x.refOnly||x.via==='回查'?'定向回查':'自动发现'
+const loc=x=>x.owner?address(x):x.area==='待核'?'地区未定':x.province===x.area?x.area:x.province+' · '+x.area
+function toast(t){clearTimeout(timer);$('toast').textContent=t;timer=setTimeout(()=>$('toast').textContent='',3100)}
+
+const origins=(D.targets||[]).map(t=>({...t,url:byId.get(t.articles[0]).url,title:t.owner,published:t.date}))
+for(const t of origins)byId.set(t.id,t)
+const research=x=>['品种性状','研究资料'].includes(x.kind)
+const fairs=x=>['会展日程','展会资料','样品评比'].includes(x.kind)
+const all=[...origins,...items]
+const lookup=new Map(D.items.map(x=>[x.url,x]))
+const match=(s,q)=>q.trim().toLowerCase().split(/\s+/).every(t=>s.toLowerCase().includes(t))
+const shortdate=x=>x.published.slice(5).replace('-','/')
+const journal=x=>x.outlet&&!x.site.includes(x.outlet)?x.site+' · '+x.outlet:x.site
+const sourceName=x=>x.outlet?.length>2?x.outlet:x.site
+const groups={view:['候选产地','MapPin'],kept:['关注清单','Bookmark'],sources:['全部资料','Layers'],science:['研究与品种','Sprout'],exhibits:['会展与评比','ShieldCheck'],log:['检索记录','ChartNoAxesCombined']}
+function address(x){
+ if(x.geo?.address)return x.geo.address
+ if(x.location&&!x.geo?.ok)return x.location+'（区划待核）'
+ const prov=x.province+(['上海','重庆','北京','天津'].includes(x.province)?'市':['广西','新疆','内蒙古','宁夏','西藏'].includes(x.province)?'':'省')
+ const p=x.location||''
+ return (p.includes(prov)?'':prov)+(p.includes(x.district)||p.startsWith(x.district.slice(0,-1))?'':x.district)+p
+}
+const searchable=new Map(all.map(x=>[x.id,x.owner?
+ [x.owner,x.product,x.variety,x.district,x.province,x.location,address(x),x.basis,x.stage,x.role,...x.proofs.map(p=>p.text),...x.proofs.map(p=>byId.get(p.source).site),x.geo?.city].join(' '):
+ [x.title,x.product,x.area,x.province,x.kind,x.group,x.site,x.outlet,x.excerpt,...(x.tags||[]),...(x.keys||[]),...(x.facts||[]).map(p=>p.text),...(x.prospects||[]).map(p=>p.name),...(x.segments||[]).map(p=>p.location)].join(' ')]))
+function pool(t){
+ if(t==='view')return origins
+ if(t==='kept')return all.filter(x=>picks.has(x.id))
+ const a=t==='science'?items.filter(research):t==='exhibits'?items.filter(fairs):items.slice()
+ return a.sort((x,y)=>(+(x.kind==='会展日程')-+(y.kind==='会展日程'))||y.published.localeCompare(x.published))
+}
+function nav(){
+ $('nav').innerHTML=Object.entries(groups).map(([key,[name,ic]])=>
+ (key==='view'?'<p class="nav-label">选品</p>':key==='sources'?'<p class="nav-label">资料检索</p>'+click('websearch',icon('Search')+'联网检索','nav-item'):key==='log'?'<p class="nav-label">核验</p>':'')+
+ click(key,icon(ic)+name+'<em>'+(key==='log'?'':pool(key).length)+'</em>','nav-item'+(tab===key?' active':''))).join('')
+ $('nav').innerHTML+='<p class="nav-label">系统</p>'+click('settings',icon('Settings2')+'设置','nav-item')
+ $('nav').querySelector('.active')?.setAttribute('aria-current','page')
+ $('foot').innerHTML='<div class="status"><span><i class="dot '+(stale||S.goodpages<D.pages.length?'caution':'ok')+'"></i>'+(stale?'历史快照':'本地采集')+'　'+D.feeds.length+' 个栏目<br>'+stamp(D.generated)+'</span></div><div class="row">'+click('help',icon('CircleHelp')+'核验说明','textbtn')+click('theme',icon('Settings2'),'tiny','切换浅色和深色')+'</div>'
+}
+function head(){
+ $('pageTitle').textContent=groups[tab][0]
+ $('desc').textContent=stale?'历史快照 · '+D.referenceDate:({view:'按品质依据和位置精度排序',sources:'逐篇复核原始报道',kept:'关闭前导出关注与备注',science:'研究性状仅作对照',exhibits:'区分送样主体、活动场馆和种植地',log:'采集于 '+stamp(D.generated)})[tab]
+ $('bar').innerHTML=click('help',icon('CircleHelp'),'tiny mobile','核验说明')+click('refresh',icon('RefreshCw')+'<span class="notmobile">更新资料</span>','btn','更新资料')+click('export',icon('Download')+'导出','btn primary')
+}
+function filters(){
+ const a=pool(tab),v=tab==='view'
+ const values=key=>uniq(a.map(x=>x[key]).filter(Boolean))
+ const enums=(id,label,key)=>option(id,label,[['',label],...values(key)],f[id])
+ $('filters').innerHTML=findbox('q',f.q,v?'搜水果、品种、村镇或主体':'搜品种、机构、标题或证据')+
+ (v?enums('region','全部地区','province')+enums('family','全部水果','product')+enums('topic','位置精度','level'):enums('topic','全部类型','kind')+enums('family','全部品类','group')+enums('region','报道区域','province'))+
+ option('period','发文日期',[['','全部日期'],['7','近 7 天'],['14','近 14 天'],['30','近 30 天'],['90','近 90 天']],f.period)+
+ click('reset',icon('RotateCcw'),'tiny','重置筛选')
+}
+const phase=x=>x.rank<2?'ask':x.rank===3?'stop':'more'
+function showList(reset=true){
+ const v=tab==='view'
+ const hits=pool(tab).filter(x=>(!f.family||f.family===(v?x.product:x.group))&&(!f.topic||f.topic===(v?x.level:x.kind))&&(!f.region||f.region===x.province)&&(!f.period||dayGap(D.referenceDate,x.published)<=Number(f.period))&&match(searchable.get(x.id)+' '+(picks.get(x.id)||''),f.q))
+ const key=x=>v?phase(x):viaLabel(x)
+ const sets=v?[['','全部'],['ask','先问样'],['more','待补证'],['stop','暂缓']]:[['','全部'],['自动发现','自动发现'],['定向回查','定向回查']]
+ $('sortbar').innerHTML='<div class="segments">'+sets.map(([k,n])=>click('stage',n+'<b>'+hits.filter(x=>!k||key(x)===k).length+'</b>',f.stage===k?'on':'','',k||'all')).join('')+'</div>'
+ visible=hits.filter(x=>!f.stage||key(x)===f.stage)
+ if(!visible.some(x=>x.id===focus))focus=visible[0]?.id||''
+ $('labels').innerHTML=(v?['水果与主体','相关位置','品质依据','']:['资料与标题','来源','发文日','']).map(x=>'<div>'+x+'</div>').join('')
+ $('rows').innerHTML=visible.map(x=>{
+   const is=!!x.owner, main=is?[x.product,x.variety&&x.variety!==x.product?x.variety:''].filter(Boolean).join(' · '):x.kind==='会展日程'?x.title:x.product
+   const meta=is?x.owner:x.kind==='会展日程'?x.eventText:x.title
+   const mid=is?x.province+' · '+x.district:x.site
+   const second=is?(x.location||'未定位果园'):x.kind
+   const right=is?x.basis:shortdate(x)
+   const tail=is?x.stage:viaLabel(x)
+   return '<div tabindex="0" role="button" aria-label="'+esc(meta)+'" data-row="'+esc(x.id)+'" class="entry cols '+(x.id===focus?'selected':'')+'"><div><h3 class="cut" title="'+esc(main)+'">'+esc(main)+'</h3><p class="cut" title="'+esc(meta)+'">'+esc(meta)+'</p></div><div><div class="field cut" title="'+esc(mid)+'">'+esc(mid)+'</div><p class="cut" title="'+esc(second)+'">'+esc(second)+'</p></div><div><div class="tag cut">'+esc(right)+'</div><p class="cut">'+(is?'<i class="dot '+(x.rank<2?'ok':x.rank===3?'caution':'')+'"></i>':'')+esc(tail)+'</p></div>'+click('save',icon(picks.has(x.id)?'BookmarkCheck':'Bookmark'),'mark'+(picks.has(x.id)?' saved':''),picks.has(x.id)?'已关注':'关注',x.id)+'</div>'
+ }).join('')||empty(tab==='kept'&&!picks.size?'还没有关注':'没有符合条件的结果','',tab==='kept'&&!picks.size?click('restore','导入关注清单','btn'):click('reset','清除筛选','btn'))
+ if(reset)$('rows').scrollTop=0
+ const caution=S.goodpages<D.pages.length||S.failed
+ $('bottom').innerHTML='<span class="'+(stale?'caution':'')+'">'+(stale?'历史 · ':'')+stamp(D.generated)+'　'+visible.length+(v?' 条':' 项')+'</span>'+click('failures',caution?(D.pages.length-S.goodpages)+' 页 / '+S.failed+' 篇待核':'检索记录','textbtn')
+ panel()
+}
+function excerpt(p){
+ const i=p.text.indexOf(p.literal)
+ return i<0?esc(p.text):esc(p.text.slice(0,i))+'<mark>'+esc(p.literal)+'</mark>'+esc(p.text.slice(i+p.literal.length))
+}
+function proofBlock(p){
+ const a=byId.get(p.source)
+ return '<div class="proof"><div class="between"><b>'+esc(p.role)+'</b><span class="minor">'+esc(a.published)+' · 第 '+p.paragraph+' 段</span></div><p>'+excerpt(p)+'</p>'+ext(a.url,esc(journal(a)))+'</div>'
+}
+function listProof(x){
+ const distinct=new Set(), priority=['评比样品','展会样品','报道风味','品种描述','供货限制','农场地址','获奖果园','基地与主体','送样单位','采收线索','供量待问','试种情况','品种选育','评审项目']
+ const order=p=>priority.indexOf(p.role)===-1?30:priority.indexOf(p.role)
+ const ps=x.proofs.slice().sort((a,b)=>order(a)-order(b))
+ return ps.filter(p=>{const k=p.source+'-'+p.paragraph
+   if(distinct.has(k))return false
+   if(byId.get(p.source).similar&&ps.some(z=>z.source===byId.get(p.source).similar&&z.role===p.role))return false
+   distinct.add(k);return true}).map(proofBlock).join('')
+}
+function targetDetail(x){
+ const docs=uniq(x.proofs.map(p=>p.source)).map(k=>byId.get(k)),same=docs.some(d=>d.similar&&docs.some(o=>o.id===d.similar))
+ const role=x.location?(x.level==='门牌'?'门牌线索':x.level+'级线索'):'果园待查'
+ const where=x.location?address(x):x.province+' · '+x.district+'（报道范围）'
+ const q=docs.filter(d=>!x.articles.includes(d.id))
+ const geo=x.geo&&x.location?'<div class="geo">'+esc(x.geo.status)+' · 2023 区划参考'+(x.geo.ok&&!x.geo.townExplicit?' · 对应乡镇可能是'+esc(x.geo.town)+'，待核':'')+(x.geo.candidates>1?' · 存在同名乡镇':'')+'</div>':''
+ return '<div class="detailtop"><div class="between"><span class="smallcap '+(x.rank<2?'ok':x.rank===3?'caution':'')+'"><i class="dot"></i>'+x.stage+'　·　'+esc(x.role)+'</span>'+click('close',icon('X'),'tiny closeMobile','关闭')+'</div><h2>'+esc(x.owner)+'</h2><div class="title">'+esc([x.product,x.variety!==x.product?x.variety:''].filter(Boolean).join(' · '))+'　<span class="minor">'+esc(x.basis)+'</span></div><div class="location">'+icon('MapPin')+'<span class="grow">'+esc(where)+'</span><small>'+esc(role)+'</small>'+(x.geo?.ok?click('copy',icon('Copy'),'tiny','复制位置',x.id):'')+'</div>'+geo+'</div>'+
+ '<div class="action"><h3>'+icon('ListChecks')+'跟进前核对</h3>'+esc(x.warning)+(x.notes||[]).map(n=>'<p class="minor">'+esc(n)+'</p>').join('')+'</div>'+
+ '<section class="section"><div class="between"><h3>原文证据</h3><span class="minor">'+viaLabel(x)+(q.length?' · 补充 '+q.length+' 篇':'')+'</span></div>'+listProof(x)+'</section>'+
+ '<section class="section"><h3>关联原文</h3>'+(same?'<p class="notice">部分段落重合，不能视为独立印证。</p>':'')+docs.map(d=>'<a href="'+esc(d.url)+'" target="_blank" rel="noopener noreferrer" class="linkline">'+esc(d.title)+icon('ArrowUpRight')+'<small>'+esc(d.site)+' · '+viaLabel(d)+' · '+esc(d.published)+'</small></a>').join('')+'</section>'
+}
+function paperDetail(x){
+ const list=origins.filter(o=>o.proofs.some(p=>p.source===x.id))
+ const primary={role:x.kind==='会展日程'?'展期原文':'原文摘录',literal:x.clue,text:x.excerpt,source:x.id,paragraph:x.paragraph}
+ const other=(x.facts||[]).filter(f=>f.text!==x.excerpt).map(p=>proofBlock({...p,source:x.id})).join('')
+ const labels=uniq([...(x.keys||[]),...x.terms.map(t=>t.term),...(x.prospects||[]).map(t=>t.name)])
+ const old=x.window>30&&dayGap(D.referenceDate,x.published)>30
+ return '<div class="detailtop"><div class="between"><div class="smallcap">'+esc(x.kind)+'　·　'+viaLabel(x)+'</div>'+click('close',icon('X'),'tiny closeMobile','关闭')+'</div><h2>'+esc(x.title)+'</h2><p class="minor">'+esc(journal(x))+' · '+x.published+' 发布</p></div>'+
+ '<div class="action">'+esc(x.next)+(old?'<p class="notice">背景资料，不能据此判断本周可供。</p>':'')+(x.similar?'<p class="notice">与其他报道有重合段落。</p>':'')+(x.changed?'<p class="notice">正文有变，请重新核对。</p>':'')+'</div>'+
+ '<section class="section">'+proofBlock(primary)+other+'</section>'+
+ (list.length?'<section class="section"><h3>关联主体</h3><div class="tags">'+list.map(o=>click('origin',esc(o.owner)+icon('ChevronRight'),'','',o.id)).join('')+'</div></section>':'')+
+ (labels.length?'<section class="section"><h3>同文提及</h3><div class="tags">'+labels.map(k=>click('keyword',esc(k),'','在全部资料查找',k)).join('')+'</div><p class="minor" style="margin-top:10px">同文出现的名称可能涉及不同地点、品种或角色。</p></section>':'')+
+ '<section class="section"><p class="minor">'+(x.page?ext(x.page,esc(feedName[x.feed]))+'　':'')+stamp(x.checked)+' 核验'+(x.confirmed304?' · 服务器确认未改':'')+'</p></section>'
+}
+function panel(){
+ const x=byId.get(focus)
+ $('panel').scrollTop=0
+ if(!x){$('panel').innerHTML=empty('未选择记录','');closeMobile();return}
+ const saved=picks.has(x.id)
+ $('panel').innerHTML=(x.owner?targetDetail(x):paperDetail(x))+(picks.get(x.id)?'<section class="section"><h3>跟进备注</h3><p style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(picks.get(x.id))+'</p></section>':'')+
+ '<div class="actions">'+ext(x.url,'打开原文','btn primary')+click('save',icon(saved?'BookmarkCheck':'Bookmark')+(saved?'已关注':'关注'),'btn'+(saved?' saved':''),'',x.id)+click('memo',icon('NotebookPen'),'tiny','跟进备注',x.id)+'</div>'
+}
+function choose(id){
+ focus=id
+ document.querySelectorAll('.entry').forEach(n=>n.classList.toggle('selected',n.dataset.row===id))
+ panel();if(mobile.matches)document.body.classList.add('mobileView')
+}
+function closeMobile(){document.body.classList.remove('mobileView')}
+function render(){
+ nav();head();$('logpage').hidden=tab!=='log';$('split').hidden=tab==='log'
+ if(tab==='log'){$('filters').innerHTML='';audit()}else{filters();showList()}
+}
+function page(k,clear=true){
+ tab=k;closeMobile()
+ if(clear){f=initial();focus='';report='feeds';reportQ=''}
+ render()
+ $('logpage').scrollTop=0
+}
+function audit(){
+ const stages=[[S.links,'栏目标题','按网址去重，含未命中标题'],[S.checked,'自动选读','命中 '+S.matched+' 篇，跳过 '+(S.matched-S.checked)+' 篇'],[S.read,'读到正文','通过结构、标题、发文日检查'],[S.unique,'自动线索','规则保留，仍待人工判断']]
+ $('overview').innerHTML='<div class="box lab"><div class="funnel">'+stages.map(([n,l,sub])=>'<div><strong>'+n+'</strong><p>'+l+'</p><span class="minor">'+sub+'</span></div>').join('')+'</div><p>栏目页成功读取 <b>'+S.goodpages+' / '+D.pages.length+'</b>。固定回查名单共 '+D.references.length+' 篇，自动选读找回 '+S.refhit+' 篇相同网址。另检查 '+(D.references.length-S.refhit)+' 篇，新增 '+S.extra+' 条回查线索，单独计数。</p><p class="minor">合计 '+D.items.length+' 个网址 · 保留 '+items.length+' · 规则排除 '+S.excluded+' · 正文重复 '+S.duplicates+' · 待核验 '+S.failed+'。报道篇数不代表独立事件数、可供货数量或准确率。</p></div>'
+ const perf=D.performance||{}
+ $('overview').innerHTML+='<p class="minor">本轮用时 '+(perf.seconds||'—')+' 秒，服务器确认未更改 '+items.filter(x=>x.confirmed304).length+' 篇。'+origins.length+' 条主体或地点线索，满足先问样条件 '+origins.filter(x=>x.rank<2).length+' 条。每个站点单独限速。</p>'
+ const sets=[['feeds','栏目',D.feeds.length],['error','待核验',S.failed+D.pages.length-S.goodpages],['exclude','已排除',S.excluded+S.duplicates],['titles','所有标题',S.links],['ref','回查对照',D.references.length]]
+ $('rtabs').innerHTML='<div class="segments">'+sets.map(([k,l,n])=>click('rtype',l+'<b>'+n+'</b>',report===k?'on':'','',k)).join('')+'</div>'
+ $('scanbox').innerHTML=findbox('reportQ',reportQ,'搜索栏目、标题或原因')
+ records()
+}
+function records(){
+ let fields,rows=[],b=x=>'<span class="minor">'+esc(x)+'</span>',c=(x,s)=>esc(x)+'<br>'+b(s),list=a=>a.map(t=>esc(t)).join(' · ')
+ if(report==='feeds'){
+   fields=['公开栏目','栏目页 · 标题数','选读 · 保留','操作']
+   rows=D.feeds.map(x=>{
+    let pg=D.pages.filter(p=>p.feed===x.key),ct=D.catalog.filter(p=>p.feed===x.key),it=D.items.filter(p=>p.feed===x.key),bad=pg.filter(p=>p.error)
+    return [ext(x.url,esc(x.name))+(bad.length?'<br><small>'+bad.map(p=>ext(p.url,esc(p.error))).join(' ')+'</small>':''),list([(pg.length-bad.length)+'/'+pg.length+' 页',ct.length+' 条']),list([it.length+' 篇',it.filter(p=>p.status==='lead').length+' 条']),click('drill','查看标题'+icon('ChevronRight'),'textbtn','',x.key)]
+   })
+ }else if(report==='titles'){
+   fields=['栏目内标题','来源','栏目日期','处理情况']
+   rows=D.catalog.map(t=>{
+    const item=lookup.get(t.url)
+    let reason=item?.status==='lead'?click('jump','看线索'+icon('ChevronRight'),'textbtn','',item.id):esc(item?.error||t.skip||'未命中标题词')
+    return [ext(t.url,esc(t.title)),ext(t.page,esc(feedName[t.feed])),esc(t.eventStart?'展期 '+t.eventStart:t.stamp||'未提取'),reason]
+   })
+ }else{
+   fields=['原始页面','来源','路径',report==='ref'?'对照结果':'原因']
+   let a=D.items.filter(x=>report==='ref'?D.references.includes(x.url):report==='error'?x.status==='error':['exclude','duplicate'].includes(x.status))
+   rows=a.map(x=>[ext(x.url,esc(x.title||x.site))+'<br>'+b(new URL(x.url).hostname),c(x.site,x.published||'未核实发文日'),esc(x.via==='回查'?'固定回查':x.via+'命中'),x.status==='lead'?click('jump','看线索'+icon('ChevronRight'),'textbtn','',x.id):esc(x.error)])
+ }
+ if(report==='error')for(const p of D.pages.filter(o=>o.error))rows.unshift([ext(p.url,esc(feedName[p.feed])),esc(stamp(p.checked)),'栏目页',esc(p.error)])
+ const before=rows.length
+ rows=rows.filter(row=>match(row.join(' ').replace(/<[^>]+>/g,' '),reportQ))
+ $('records').innerHTML='<div class="rt header">'+fields.map(t=>'<div>'+t+'</div>').join('')+'</div>'+ (rows.map(row=>'<div class="rt">'+row.map(t=>'<div>'+t+'</div>').join('')+'</div>').join('')||empty('当前分组没有匹配的记录'))+'<div class="footline">显示 '+rows.length+' / '+before+' 条</div>'
+}
+function dialog(title,html){
+ const d=$('dialog')
+ d.innerHTML='<div class="between"><h2 id="dtit">'+esc(title)+'</h2>'+click('dismiss',icon('X'),'tiny','关闭')+'</div>'+html
+ if(!d.open)d.showModal()
+}
+
+function help(){
+ dialog('核验说明','<h3>入选条件</h3><p>优先核样要求有评分、评审项目和可定位果园。先问样还包括有采收信号和风味描述的基地，或有同名品种依据的试种基地。两者都要核实普通批次，不能替代品鉴。普通采收线索超过 14 天、评比超过 30 天优先复查。送样单位缺少果园位置时留在待补证，已订完的线索暂缓。</p><h3>来源与地点</h3><p>按栏目标题找新文章，另回查登记过的材料。乡镇、村及门牌取自原文，省县按报道地名归一。门牌只认农场全名、同地区、同乡镇且作物相符的地址。场馆、批发市场、购买地址不作果园定位。县、乡镇和村名以 2023 年 6 月区划资料辅助比对，不能证明门牌现状或果园真实性。段号按解析后的非空段落计。</p><h3>时效</h3><p>时令报道按采集日回看 30 天。评比、会展、名录、研究和地址分开核验。日期筛选按主文发文日至采集日的日差计算。术语和发文量都不能证明可供量。</p><h3>本地文件</h3><p>关闭前请导出关注与备注 JSON，下次可导入相同且未改的记录。</p><div class="row">'+click('theme','切换深浅色','btn')+click('refresh','更新方法','btn')+click('log','检索记录','btn primary')+'</div>')
+}
+function savefile(data,name,type){
+ const url=URL.createObjectURL(new Blob([data],{type}))
+ const a=document.createElement('a');a.href=url;a.download='寻鲜_'+D.referenceDate+'_'+name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)
+}
+function outmenu(){
+ const count=tab==='log'?items.length:visible.length
+ dialog('导出与交接','<h3>给买手的表格</h3>'+click('csv',icon('FileDown')+'导出'+(tab==='log'?'全部线索':'当前筛选')+' CSV · '+count+' 条','btn wide')+click('pickcsv',icon('Bookmark')+'导出关注清单 CSV · '+picks.size+' 条','btn wide')+'<h3>可恢复的记录</h3><p>包含关注、原文网址与备注。换电脑或关闭本页前，请先导出。</p>'+click('backup',icon('Download')+'保存关注与备注 JSON','btn wide')+click('restore',icon('Upload')+'导入上次关注 JSON','btn wide')+'<h3>数据复核</h3>'+click('raw',icon('FileSearch')+'导出全量检索记录 JSON','btn wide'))
+}
+
+function csv(rows){
+ if(!rows.length){$('dialog').close();toast('当前无可导出的线索');return}
+ const lines=[['类型','商品','品种或提及词','主体或标题','状态','品质依据','关联地区','地址线索','位置原文','精度','区划核对','来源方式','主文发布日期','待核问题','逐条证据（文章、日期与段号）','主文网址','检查时间','备注'],...rows.map(x=>{
+   const ps=x.owner?x.proofs.map(p=>{let doc=byId.get(p.source);return [p.role,p.text,doc.site,doc.published,'§'+p.paragraph,doc.url].join(' ')}).join('\n'):x.excerpt+' §'+x.paragraph
+   return [x.role||x.kind,x.product,x.variety||x.keys?.join(' / '),x.title,x.stage,x.basis,x.owner?x.province+x.district:loc(x),x.location?address(x):'',x.location,x.level,x.geo?.status,viaLabel(x),x.published,x.warning||x.next,ps,x.url,x.checked||byId.get(x.articles[0]).checked,picks.get(x.id)]
+ })]
+ const protect=x=>{let s=String(x??'');return '"'+(/^\s*[=+@\-\t\r\n]/.test(s)?"'":'')+s.replaceAll('"','""')+'"'}
+ savefile('\uFEFF'+lines.map(r=>r.map(protect).join(',')).join('\r\n'),'线索.csv','text/csv;charset=utf-8')
+ $('dialog').close()
+}
+function modify(id,note){
+ if(note===null)picks.delete(id);else picks.set(id,note)
+ nav();head();showList(false)
+ if(!visible.length)closeMobile()
+}
+function savepick(id){
+ if(picks.has(id)&&picks.get(id)){dialog('移出关注','<p style="margin-top:12px">移出后将同时清除这条线索的本页备注。</p><div class="row">'+click('dismiss','取消','btn')+click('forget','确认移出','btn primary','',id)+'</div>');return}
+ modify(id,picks.has(id)?null:'')
+ toast(picks.has(id)?'已关注，关闭前请导出清单':'已移出关注')
+}
+function doAction(act,id){
+ const d=$('dialog')
+ if(act==='settings'||act==='websearch'){
+  const panel=act==='settings'?'settings':'search'
+  if(window.xunxian){
+   if(picks.size&&!confirm('此页的关注与备注只在当前窗口保留。已导出并继续切换？'))return
+   window.openPanel(panel)
+  }else dialog('打开寻鲜桌面窗口','<h3>双击同目录的「启动寻鲜.cmd」</h3><p>在桌面窗口的设置中添加 API 连接、分配任务或开始检索。此离线页面不读取密钥。</p><p style="margin-top:14px"><a href="./DeepSeek检索.html">查看此前的公开检索样例</a></p>')
+  return
+ }
+ if(Object.hasOwn(groups,act)){d.close();page(act)}
+ if(act==='save')savepick(id)
+ if(act==='forget'){d.close();modify(id,null)}
+ if(act==='memo'){
+   dialog('跟进备注','<p style="margin:12px 0 4px">'+esc(loc(byId.get(id))+' · '+byId.get(id).product)+'</p><textarea maxlength="500" rows="5" id="memo" aria-label="跟进备注" placeholder="记录需要确认的批次、联系人或品鉴结果…">'+esc(picks.get(id)||'')+'</textarea><div class="row">'+click('writenote','保存并关注','btn primary','',id)+click('dismiss','取消','btn')+'</div>');$('memo').focus()
+ }
+ if(act==='writenote'){let s=$('memo').value.trim();d.close();modify(id,s);toast('已暂存，关闭前请导出关注与备注')}
+
+ if(act==='theme'){document.body.dataset.theme=document.body.dataset.theme==='light'?'dark':'light'}
+ if(act==='stage'){f.stage=id==='all'?'':id;showList()}
+ if(act==='refresh')dialog('更新资料','<h3>双击同目录的「刷新线索.cmd」</h3><p>采集完成后会打开新结果。这个网页可离线查看，浏览器刷新键只会重读当前文件。先导出关注与备注，便于重新导入。</p><h3>上次采集</h3><p>'+stamp(D.generated)+'，已读取 '+S.goodpages+' / '+D.pages.length+' 个栏目页。原文复核失败 '+S.failed+' 篇。</p><div class="row">'+click('export','导出记录','btn')+click('log','查看检索记录','btn primary')+'</div>')
+ if(act==='copy'){
+   const x=byId.get(id),s=address(x)+' '+x.owner
+   const show=()=>dialog('复制位置','<textarea readonly>'+esc(s)+'</textarea>')
+   if(navigator.clipboard)navigator.clipboard.writeText(s).then(()=>toast('已复制位置和主体名称')).catch(show)
+   else show()
+ }
+ if(act==='failures'){report='error';reportQ='';page('log',false)}
+ if(act==='keyword'){focus='';f=initial();f.q=id;page('sources',false)}
+ if(act==='reset'){f=initial();focus='';filters();showList()}
+ if(act==='rtype'){report=id;reportQ='';audit()}
+ if(act==='drill'){report='titles';reportQ=feedName[id];audit()}
+ if(act==='jump'||act==='origin'){focus=id;f=initial();page(act==='jump'?'sources':'view',false);document.querySelector('.entry.selected')?.scrollIntoView({block:'center'});choose(id)}
+ if(act==='help')help()
+ if(act==='close')closeMobile()
+ if(act==='dismiss')d.close()
+ if(act==='export')outmenu()
+ if(act==='csv'||act==='pickcsv')csv(act==='pickcsv'?all.filter(a=>picks.has(a.id)):tab==='log'?items:visible)
+ if(act==='backup'){
+   if(picks.size){savefile(JSON.stringify({format:'xunxian-1',records:[...picks].map(([id,n])=>{const x=byId.get(id);return {id,url:x.url,hash:x.fingerprint,note:n,title:x.title}})},null,2),'关注.json','application/json');d.close()}
+   else{d.close();toast('请先关注需要保存的线索')}
+ }
+ if(act==='restore'){$('restore').value='';$('restore').click()}
+ if(act==='raw'){savefile(JSON.stringify(D,null,2),'核验记录.json','application/json');d.close()}
+}
+$('restore').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return
+ $('dialog').close()
+ try{
+   if(file.size>1000000)throw Error()
+   const data=JSON.parse(await file.text())
+   if(data.format!=='xunxian-1'||!Array.isArray(data.records))throw Error()
+   let count=0
+   for(let x of data.records){
+     const a=byId.get(x?.id)
+     if(a&&x.url===a.url&&x.hash===a.fingerprint&&typeof x.note==='string'&&!picks.has(x.id)){picks.set(x.id,x.note.slice(0,500));count++}
+   }
+   page('kept');toast('恢复 '+count+' 条 · 跳过 '+(data.records.length-count)+' 条重复、缺失或正文变更的记录')
+ }catch{toast('请选择本软件导出的关注 JSON 文件')}
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]')
+ if(b){doAction(b.dataset.act,b.dataset.id);return}
+ const r=e.target.closest('[data-row]');if(r)choose(r.dataset.row)
+})
+document.addEventListener('input',e=>{if(e.target.id==='q'){f.q=e.target.value;showList()}if(e.target.id==='reportQ'){reportQ=e.target.value;records()}})
+document.addEventListener('change',e=>{if(e.target.tagName==='SELECT'){f[e.target.id]=e.target.value;e.target.parentElement.classList.toggle('chosen',!!e.target.value&&e.target.id!=='sort');showList()}})
+document.addEventListener('keydown',e=>{
+ if($('dialog').open)return
+ if(e.key==='Escape'){closeMobile();return}
+ if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return
+ if(e.key==='/'&&tab!=='log'){e.preventDefault();$('q').focus()}
+ let row=e.target.dataset.row
+ if(row&&['Enter',' '].includes(e.key)){e.preventDefault();choose(row)}
+ if(row&&['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();const next=e.key==='ArrowDown'?e.target.nextElementSibling:e.target.previousElementSibling;if(next){next.focus();if(!mobile.matches)choose(next.dataset.row)}}
+})
+mobile.addEventListener('change',closeMobile)
+render()
+</script></body></html>

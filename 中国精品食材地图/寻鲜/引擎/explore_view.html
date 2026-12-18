@@ -1,0 +1,139 @@
+<style>
+[hidden]{display:none!important}
+.cols{grid-template-columns:minmax(0,1.15fr) minmax(0,.89fr) 76px}
+.query{font-size:13px;line-height:1.6;max-width:700px}
+.roll{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:13px;margin:4px 0}
+.roll strong{color:var(--text);font-weight:620}
+.entry{text-align:left;border-radius:0;width:100%;white-space:normal}
+.mobileView .veil{cursor:pointer}
+#filterBox{flex:0 1 300px}
+#filters{justify-content:space-between}
+.statusline{color:var(--muted);font-size:12px}
+.nav-item[href]{color:var(--text);border-radius:8px}
+.nav-item[href]:hover{background:var(--panel-hover);text-decoration:none}
+#rtabs .segments{max-width:650px}
+.rt{grid-template-columns:minmax(0,2fr) minmax(88px,.72fr) minmax(86px,.6fr) minmax(90px,.65fr)}
+#panel{overflow-wrap:anywhere}
+.take{font-size:13px;line-height:1.7;margin:7px 0 0}
+.resultTitle{display:flex;align-items:center;gap:10px}
+#logpage .lab{margin-block:10px}
+@media(max-width:1030px){#filterBox{flex-basis:100%}.query{max-width:none}}
+@media(max-width:760px){.rt{grid-template-columns:1fr 1fr}.query{font-size:12px;line-height:1.35}.roll{font-size:12px;gap:3px 10px}.cols{grid-template-columns:minmax(0,1fr) minmax(0,.85fr) 52px}.nav-item .ic{display:none}}
+</style>
+<script>
+'use strict'
+const D=/*PAYLOAD*/null
+const $=k=>document.getElementById(k)
+const e=s=>String(s??'').replace(/[&"'<>]/g,c=>({'&':'&amp;','"':'&quot;',"'":'&#39;','<':'&lt;','>':'&gt;'}[c]))
+const ico=n=>'<svg class="ic" aria-hidden="true"><use href="#i'+n+'"/></svg>'
+const link=(doc,label)=>/^https?:\/\/[a-z0-9.-]+\//i.test(doc.url)?'<a class="ext" target="_blank" rel="noopener noreferrer" href="'+e(doc.url)+'">'+e(label)+ico('ArrowUpRight')+'</a>':e(label)
+const day=D.generated.slice(0,16).replace('T',' '),stat=D.stats
+const options=['全部','先问样','待补证','暂缓']
+const pageOf=t=>D.docs[t.id-1]
+const fmt=x=>x.toLocaleString('zh-CN')
+const tally=k=>D.calls.filter(c=>c.kind===k).length
+const tokens=D.calls.reduce((sum,c)=>sum+(c.prompt_tokens||0)+(c.completion_tokens||0),0)
+let stage='全部',choice=0,keyword='',mode='list',scope='全部'
+const tabs=[['list','产地线索','MapPin',D.targets.length],['log','检索过程','ChartNoAxesCombined',D.queries.length],['papers','网页来源','Layers',D.docs.length]]
+if(D.scope){
+ tabs.unshift(['refs','板块资料','FileSearch',D.citations.length])
+ mode='refs'
+}
+function render(){
+ $('nav').innerHTML='<p class="nav-label">联网检索</p>'+tabs.map(([id,title,icon,count])=>'<button data-tab="'+id+'" class="nav-item '+(id===mode?'active':'')+'">'+ico(icon)+title+'<em>'+count+'</em></button>').join('')+'<p class="nav-label">工作台</p><a href="./寻鲜.html" class="nav-item">'+ico('Sprout')+'返回寻鲜</a>'
+ if(window.xunxian){
+  $('nav').querySelector('a').outerHTML='<button class="nav-item" id="home">'+ico('Sprout')+'返回工作台</button><button id="settings" class="nav-item">'+ico('Settings2')+'设置</button>'
+ }
+ $('foot').innerHTML='<div class="status"><span><i class="dot ok"></i>'+e(D.model)+'<br>'+day+'</span></div>'
+ $('pageTitle').textContent=mode==='list'?'联网检索':tabs.find(x=>x[0]===mode)[1]
+ $('desc').textContent='网页搜索与原文核验'
+ $('bar').innerHTML='<button class="btn" id="theme" aria-label="切换主题">'+ico('Settings2')+'</button><button class="btn primary" id="how">'+ico('Search')+'新建检索</button>'
+ $('filters').innerHTML='<div class="grow"><div class="query">'+e(D.task)+'</div><div class="roll"><span><strong>'+stat.hosts+'</strong> 个网站</span><span><strong>'+stat.read+'</strong> 篇抓取正文</span><span><strong>'+stat.candidates+'</strong> 条线索</span><span><strong>'+stat.ask+'</strong> 条先问样</span><span>'+stat.seconds+' 秒</span></div></div>'+(mode==='log'?'':'<label id="filterBox" class="search">'+ico('Search')+'<input type="search" id="q" aria-label="筛选本轮" placeholder="筛选本轮结果" value="'+e(keyword)+'"></label>')
+ $('split').hidden=mode!=='list';$('logpage').hidden=mode==='list'
+ if($('q'))$('q').addEventListener('input',ev=>{keyword=ev.target.value;mode==='list'?rows():papers()})
+ if(mode==='list')rows()
+ else report()
+}
+const matches=text=>keyword.trim().toLowerCase().split(/\s+/).every(w=>text.toLowerCase().includes(w))
+function rows(){
+ const a=D.targets.map((t,i)=>({...t,i})).filter(t=>matches([t.owner,t.product,t.address,pageOf(t).title,pageOf(t).site,t.reasons.join(' ')].join(' ')))
+ $('sortbar').innerHTML='<div class="segments">'+options.map(o=>'<button class="'+(stage===o?'on':'')+'" data-stage="'+o+'">'+o+' <b>'+a.filter(t=>o==='全部'||o===t.stage).length+'</b></button>').join('')+'</div>'
+ const v=a.filter(t=>stage==='全部'||t.stage===stage)
+ if(!v.some(t=>t.i===choice))choice=v[0]?.i??-1
+ $('labels').innerHTML='<span>商品与主体</span><span>报道位置</span><span>跟进</span>'
+ $('rows').innerHTML=v.map(t=>'<button class="entry cols '+(t.i===choice?'selected':'')+'" data-row="'+t.i+'"><div><h3 class="cut">'+e(t.product)+'</h3><p class="cut">'+e(t.owner||'主体待查')+'</p></div><div><div class="field cut">'+e([t.province,t.district].filter(Boolean).join(' · ')||'地区待核')+'</div><p class="cut">'+e((t.town+t.village)||'种植地址待查')+'</p></div><div><span class="tag '+(t.stage==='先问样'?'ok':t.stage==='暂缓'?'caution':'')+'">'+e(t.stage)+'</span><p>'+e(t.searchOnly?'仅索引':pageOf(t).phase)+'</p></div></button>').join('')||'<div class="empty"><h3>暂无符合条件的线索</h3><p>可切换筛选，或在检索过程中查看未通过的原因。</p></div>'
+ $('bottom').innerHTML='<span>'+day+' 　'+v.length+' 条</span><button class="textbtn" data-tab="log">查看检索过程</button>'
+ detail()
+}
+function detail(){
+ const t=D.targets[choice]
+ if(!t){$('panel').innerHTML='<div class="empty">'+ico('Inbox')+'选择线索查看原文</div>';return}
+ const d=pageOf(t)
+ const unique=new Map()
+ for(const p of t.proofs){
+  const k=(p.source||t.id)+'-'+p.paragraph+'-'+p.text
+  if(!unique.has(k))unique.set(k,{...p,roles:[],terms:[]})
+  unique.get(k).roles.push(p.role);unique.get(k).terms.push(p.literal)
+ }
+ let html='<div class="detailtop"><div class="between"><span class="smallcap '+(t.stage==='先问样'?'ok':'caution')+'">'+e(t.stage)+'　·　'+e(d.status)+'</span><button id="close" class="tiny closeMobile" aria-label="关闭">×</button></div><h2>'+e(t.owner||t.village||t.town)+'</h2><div class="title">'+e(t.product)+'　·　'+e(d.published||'日期待核')+'</div><div class="location">'+ico('MapPin')+e(t.address)+'</div><div class="geo">'+e(t.geo.status)+' · 2023 区划参考</div></div>'
+ html+='<div class="action"><h3>'+e(t.premium?.kind||'跟进前核对')+'</h3>'+e([t.premium?.summary,t.reasons.join('，')].filter(Boolean).join(' ')||'先核实普通出货批次、实际地块与可发量。')+'</div>'
+ html+='<div class="section"><h3>原文证据</h3><p>'+link(d,d.title)+'</p><p class="minor">'+e(d.site)+' · '+e(d.published||'发文日待核')+'</p>'
+ for(const p of unique.values()){
+  const positions=p.terms.map(s=>[p.text.indexOf(s),s.length]).sort((a,b)=>a[0]-b[0])
+  let quote='',start=0
+  for(const [i,len] of positions)if(i>=start){quote+=e(p.text.slice(start,i))+'<mark>'+e(p.text.slice(i,i+len))+'</mark>';start=i+len}
+  const ref=p.source&&p.source!==t.id?D.docs[p.source-1]:null
+  html+='<div class="proof"><div class="between"><b>'+e(p.roles.join(' · '))+'</b><small>段 '+p.paragraph+'</small></div>'+(ref?link(ref,ref.title)+'（品种对照）':'')+'<p>'+quote+e(p.text.slice(start))+'</p></div>'
+ }
+ html+='</div><div class="section"><h3>发现路径</h3>'+d.queries.map(i=>'<p>'+e(D.queries[i-1].phase)+' · '+e(D.queries[i-1].query)+'</p>').join('')+'<p class="minor">搜索日期 '+e(d.published||'未知')+'　正文日期 '+e(d.visible||'未提取')+'</p></div>'
+ if(D.privateNote)html+='<div class="section"><h3>内部备注 · 仅本机</h3><p>'+e(D.privateNote)+'</p></div>'
+ if(t.origin)html+='<div class="section"><h3>追查起点</h3><p>'+e(t.origin.product)+' · '+e(t.origin.address)+'</p><p>'+link(D.docs[t.origin.id-1],D.docs[t.origin.id-1].title)+'</p><p class="minor">同名线索分开保留，实际种植地和批次需核实。</p></div>'
+ if(t.related?.length)html+='<div class="section"><h3>同名同址报道</h3>'+t.related.map(i=>'<p>'+link(D.docs[i-1],D.docs[i-1].title)+'</p>').join('')+'</div>'
+ $('panel').innerHTML=html+'<div class="actions">'+link(d,'查看完整原文')+'</div>'
+ $('panel').scrollTop=0
+}
+function report(){
+ $('overview').innerHTML='<div class="funnel">'+[['模型请求',tally('chat')],['网页搜索',tally('search')],['网页抓取',tally('fetch')],['模型用量 · tokens',fmt(tokens)]].map(([label,n])=>'<div><p class="minor">'+label+'</p><strong>'+n+'</strong></div>').join('')+'</div>'
+ if(D.services)$('overview').innerHTML+='<p class="lab">模型 '+e(D.services.chat)+' · 搜索 '+e(D.services.search)+' · 抓取 '+e(D.services.fetch)+'</p>'
+ if(D.privateNote)$('overview').innerHTML+='<p class="lab">内部备注 · 仅本机　'+e(D.privateNote)+'</p>'
+ $('rtabs').innerHTML=''; $('records').innerHTML=''
+ if(mode==='refs'){
+   $('filterBox')?.remove()
+   $('overview').innerHTML+='<p class="lab">原文摘录保留在工作台。商品、主体和指标口径核对一致后才会回填。</p>'
+   $('records').innerHTML=D.citations.map(v=>{
+    const doc=D.docs[v.doc-1]
+    return '<article class="proof"><b>'+e(v.role)+' · '+link(doc,doc.title)+'</b><p>'+e(v.text)+'</p><small>'+e(doc.published)+' · 第 '+e(v.paragraph)+' 段</small></article>'
+   }).join('')||'<p class="lab">暂无可回填的相关原文，可在检索过程和网页来源中查看原因。</p>'
+   return
+ }
+ if(mode==='papers'){papers();return}
+ $('overview').innerHTML+='<p class="lab">本轮从选品需求生成搜索词，按网页内出现的主体或地名追查。共发现 '+stat.links+' 个去重网址，抓取并解析 '+stat.read+' 篇，另有 '+(stat.searchOnly||0)+' 篇仅取到搜索正文。'+D.rejected.length+' 条模型提取记录被排除。仅搜索正文不进入先问样。</p>'+D.errors.map(s=>'<p class="notice">'+e(s)+'</p>').join('')
+ $('records').innerHTML='<div class="rt header"><span>实际检索词</span><span>阶段</span><span>搜索返回</span><span>抓取正文</span></div>'+D.queries.map(q=>'<div class="rt"><div>'+e(q.query)+'</div><span>'+q.phase+'</span><span>'+e(q.error||q.hits+' 个网址')+'</span><span>'+D.docs.filter(d=>d.queries.includes(q.id)&&d.status==='已读正文').length+' 篇</span></div>').join('')+'<p class="lab">优先核对有明确生产主体、可比对地名、近期采收和品质描述的原文。发文日超过 14 天、缺日期、仅有搜索正文或对应关系不清时先补证。区划表用于比对地名，无法证明地块和现货。</p>'+D.rejected.map(r=>'<p class="lab">'+e(r.reason)+'　'+link(D.docs[r.id-1],D.docs[r.id-1].title)+'</p>').join('')
+}
+function papers(){
+ $('rtabs').innerHTML='<div class="segments">'+['全部','已读正文','仅搜索正文','读取失败'].map(s=>'<button data-scope="'+s+'" class="'+(s===scope?'on':'')+'">'+s+'</button>').join('')+'</div>'
+ $('records').innerHTML='<div class="rt header"><span>网页</span><span>网站</span><span>检索阶段</span><span>核验结果</span></div>'+D.docs.filter(d=>(scope==='全部'||scope===d.status)&&matches(d.site+d.title+d.url)).map(d=>'<div class="rt"><div>'+link(d,d.title||d.url)+'</div><div>'+e(d.site)+'</div><span>'+e(d.phase)+'</span><span>'+e(d.status)+(d.error?'<br><small>'+e(d.error)+'</small>':'')+'</span></div>').join('')
+}
+function closePanel(){document.body.classList.remove('mobileView')}
+document.addEventListener('click',ev=>{
+ const el=ev.target.closest('button,.veil')
+ if(!el)return
+ const a=el.dataset
+ if(a.tab){mode=a.tab;keyword='';closePanel();render()}
+ if(a.stage){stage=a.stage;rows()}
+ if(a.scope){scope=a.scope;papers()}
+ if(a.row!=null){choice=Number(a.row);document.querySelector('.entry.selected')?.classList.remove('selected');el.classList.add('selected');detail();if(innerWidth<=1030)document.body.classList.add('mobileView')}
+ if(el.id==='theme')document.body.dataset.theme=document.body.dataset.theme==='light'?'dark':'light'
+ if(el.id==='home')window.openPanel('workbench')
+ if(el.id==='settings')window.openPanel('settings')
+ if(el.id==='how'){
+  if(window.xunxian){window.openPanel('search');return}
+  $('dialog').innerHTML='<div class="between"><h2>新建联网检索</h2><button data-dismiss="1" class="tiny" aria-label="关闭窗口">×</button></div><h3>请双击「启动寻鲜.cmd」</h3><p>从桌面窗口进入设置，添加 API 连接并分配任务。</p>'
+  $('dialog').showModal()
+ }
+ if(a.dismiss)$('dialog').close()
+ if(el.id==='close'||el.classList.contains('veil'))closePanel()
+})
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closePanel()})
+render()
+</script></body></html>

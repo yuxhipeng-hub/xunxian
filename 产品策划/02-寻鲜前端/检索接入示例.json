@@ -1,0 +1,1117 @@
+{
+  "demo": true,
+  "version": "selection-contract-v1",
+  "label": "检索字段示例",
+  "asOf": "2026-12-17",
+  "products": [
+    {
+      "id": "m1",
+      "name": "宫川早生蜜橘",
+      "category": "水果",
+      "sub": "柑橘",
+      "goods": "橘子",
+      "varieties": [
+        "宫川早生"
+      ],
+      "province": "浙江",
+      "origin": "浙江 · 涌泉镇",
+      "owner": "示例合作社 01",
+      "stage": "待品鉴",
+      "advice": "核对寄样批次与交付日期",
+      "cost": 12.8,
+      "temp": "冷藏",
+      "city": "张家港",
+      "quality": {
+        "sweet": 4.7,
+        "acid": 1.4,
+        "aroma": 4.6,
+        "juice": 4.8,
+        "brix": 13.8,
+        "textures": [
+          "细腻化渣",
+          "清甜"
+        ],
+        "basis": "模拟到货盲评",
+        "batch": "演示 R1"
+      },
+      "selection": {
+        "path": [
+          "水果",
+          "柑橘",
+          "橘子"
+        ],
+        "cultivar": "宫川早生",
+        "area": {
+          "province": "浙江",
+          "city": "台州市",
+          "county": "临海市",
+          "town": "涌泉镇",
+          "lng": 121.33,
+          "lat": 28.79,
+          "precision": "乡镇"
+        },
+        "peak": [
+          11,
+          12
+        ],
+        "harvest": [
+          11,
+          12
+        ],
+        "supply": [
+          10,
+          11,
+          12,
+          1
+        ],
+        "year": 2026,
+        "method": "露地（示例）",
+        "peakNote": "模拟逐月品鉴，按风味与批次稳定度划定。",
+        "peakSourceId": "peak",
+        "terroir": [
+          {
+            "factor": "河谷土壤",
+            "detail": "模拟砂壤地排水记录，试吃批次清甜、化渣。",
+            "sourceId": "region"
+          }
+        ],
+        "preferences": [
+          {
+            "market": "江浙沪",
+            "tag": "清甜",
+            "value": 94,
+            "n": 48,
+            "sourceId": "survey"
+          },
+          {
+            "market": "江浙沪",
+            "tag": "养生关注",
+            "value": 94,
+            "n": 48,
+            "sourceId": "survey"
+          },
+          {
+            "market": "江浙沪",
+            "tag": "原生风味",
+            "value": 98,
+            "n": 48,
+            "sourceId": "survey"
+          },
+          {
+            "market": "北京",
+            "tag": "清甜",
+            "value": 81,
+            "n": 48,
+            "sourceId": "survey"
+          },
+          {
+            "market": "北京",
+            "tag": "养生关注",
+            "value": 96,
+            "n": 48,
+            "sourceId": "survey"
+          },
+          {
+            "market": "北京",
+            "tag": "原生风味",
+            "value": 93,
+            "n": 48,
+            "sourceId": "survey"
+          }
+        ],
+        "metrics": {
+          "taste": 96,
+          "arrival": 98,
+          "fit": 95,
+          "n": 8,
+          "basis": "模拟盲评 A",
+          "sourceId": "batch"
+        },
+        "sources": [
+          {
+            "id": "survey",
+            "title": "演示 · 目标客群盲测问卷",
+            "excerpt": "同一套题目分市场统计认可度。养生仅代表购买偏好。",
+            "date": "2026-12-17"
+          },
+          {
+            "id": "batch",
+            "title": "演示 · 品鉴与到货抽检表",
+            "excerpt": "同批次样品按百分制评估风味、运输完好情况与产地适配性。",
+            "date": "2026-12-17"
+          },
+          {
+            "id": "region",
+            "title": "演示 · 产区踏查与留样",
+            "excerpt": "对照同品种的产区记录及样果表现。",
+            "date": "2026-12-17"
+          },
+          {
+            "id": "peak",
+            "title": "演示 · 逐月试吃对照",
+            "excerpt": "供货与口感分开记录。建议赏味期为 11–12月。",
+            "date": "2026-12-17"
+          }
+        ]
+      }
+    },
+    {
+      "id": "m2",
+      "name": "宫川早生蜜橘",
+      "category": "水果",
+      "sub": "柑橘",
+      "goods": "橘子",
+      "varieties": [
+        "宫川早生"
+      ],
+      "province": "浙江",
+      "origin": "浙江 · 沿江镇",
+      "owner": "示例合作社 02",
+      "stage": "待品鉴",
+      "advice": "核对寄样批次与交付日期",
+      "cost": 13.3,
+      "temp": "冷藏",
+      "city": "张家港",
+      "quality": {
+        "sweet": 4.4,
+        "acid": 1.7999999999999998,
+        "aroma": 4.3999999999999995,
+        "juice": 4.6,
+        "brix": 13.3,
+        "textures": [
+          "浓香",
+          "酸甜平衡"
+        ],
+        "basis": "模拟到货盲评",
+        "batch": "演示 R2"
+      },
+      "selection": {
+        "path": [
+          "水果",
+          "柑橘",
+          "橘子"
+        ],
+        "cultivar": "宫川早生",
+        "area": {
+          "province": "浙江",
+          "city": "台州市",
+          "county": "临海市",
+          "town": "沿江镇",
+          "lng": 121.23,
+          "lat": 28.73,
+          "precision": "乡镇"
+        },
+        "peak": [
+          11,
+          12
+        ],
+        "harvest": [
+          11,
+          12
+        ],
+        "supply": [
+          10,
+          11,
+          12
+        ],
+        "year": 2026,
+        "method": "露地（示例）",
+        "peakNote": "模拟逐月品鉴，按风味与批次稳定度划定。",
+        "peakSourceId": "peak",
+        "terroir": [
+          {
+            "factor": "光照",
+            "detail": "模拟向阳坡样本，复核阴坡批次的甜酸差异。",
+            "sourceId": "region"
+          }
+        ],
+        "preferences": [
+          {
+            "market": "江浙沪",
+            "tag": "清甜",
+            "value": 90,
+            "n": 49,
+            "sourceId": "survey"
+          },
+          {
+            "market": "江浙沪",
+            "tag": "养生关注",
+            "value": 88,
+            "n": 49,
+            "sourceId": "survey"
+          },
+          {
+            "market": "江浙沪",
+            "tag": "原生风味",
+            "value": 90,
+            "n": 49,
+            "sourceId": "survey"
+          },
+          {
+            "market": "北京",
+            "tag": "清甜",
+            "value": 91,
+            "n": 49,
+            "sourceId": "survey"
+          },
+          {
+            "market": "北京",
+            "tag": "养生关注",
+            "value": 95,
+            "n": 49,
+            "sourceId": "survey"
+          },
+          {
+            "market": "北京",
+            "tag": "原生风味",
+            "value": 75,
+            "n": 49,
+            "sourceId": "survey"
+          }
+        ],
+        "metrics": {
+          "taste": 89,
+          "arrival": 96,
+          "fit": 86,
+          "n": 9,
+          "basis": "模拟盲评 A",
+          "sourceId": "batch"
+        },
+        "sources": [
+          {
+            "id": "survey",
+            "title": "演示 · 目标客群盲测问卷",
+            "excerpt": "同一套题目分市场统计认可度。养生仅代表购买偏好。",
+            "date": "2026-12-17"
+          },
+          {
+            "id": "batch",
+            "title": "演示 · 品鉴与到货抽检表",
+            "excerpt": "同批次样品按百分制评估风味、运输完好情况与产地适配性。",
+            "date": "2026-12-17"
+          },
+          {
+            "id": "region",
+            "title": "演示 · 产区踏查与留样",
+            "excerpt": "对照同品种的产区记录及样果表现。",
+            "date": "2026-12-17"
+          },
+          {
+            "id": "peak",
+            "title": "演示 · 逐月试吃对照",
+            "excerpt": "供货与口感分开记录。建议赏味期为 11–12月。",
+            "date": "2026-12-17"
+          }
+        ]
+      }
+    },
+    {
+      "id": "m3",
+      "name": "宫川早生蜜橘",
+      "category": "水果",
+      "sub": "柑橘",
+      "goods": "橘子",
+      "varieties": [
+        "宫川早生"
+      ],
+      "province": "浙江",
+      "origin": "浙江 · 小芝镇",
+      "owner": "示例合作社 03",
+      "stage": "待品鉴",
+      "advice": "核对寄样批次与交付日期",
+      "cost": 13.8,
+      "temp": "冷藏",
+      "city": "张家港",
+      "quality": {
+        "sweet": 4.6,
+        "acid": 2.2,
+        "aroma": 4.199999999999999,
+        "juice": 4.3999999999999995,
+        "brix": 12.8,
+        "textures": [
+          "细腻化渣",
+          "清甜"
+        ],
+        "basis": "模拟到货盲评",
+        "batch": "演示 R3"
+      },
+      "selection": {
+        "path": [
+          "水果",
+          "柑橘",
+          "橘子"
+        ],
+        "cultivar": "宫川早生",
+        "area": {
+          "province": "浙江",
+          "city": "台州市",
+          "county": "临海市",
+          "town": "小芝镇",
+          "lng": 121.51,
+          "lat": 28.85,
+          "precision": "乡镇"
+        },
+        "peak": [
+          12,
+          1
+        ],
+        "harvest": [
+          12,
+          1
+        ],
+        "supply": [
+          11,
+          12,
+          1
+        ],
+        "year": 2026,
+        "method": "露地（示例）",
+        "peakNote": "模拟逐月品鉴，按风味与批次稳定度划定。",
+        "peakSourceId": "peak",
+        "terroir": [
+          {
+            "factor": "地形",
+            "detail": "模拟缓坡果园，分选后核查外观和汁水。",
+            "sourceId": "region"
+          }
+        ],
+        "preferences": [
+          {
+            "market": "江浙沪",
+            "tag": "清甜",
+            "value": 91,
+            "n": 50,
+            "sourceId": "survey"
+          },
+          {
+            "market": "江浙沪",
+            "tag": "养生关注",
+            "value": 91,
+            "n": 50,
+            "sourceId": "survey"
+          },
+          {
+            "market": "江浙沪",
+            "tag": "原生风味",
+            "value": 87,
+            "n": 50,
+            "sourceId": "survey"
+          },
+          {
+            "market": "北京",
+            "tag": "清甜",
+            "value": 85,
+            "n": 50,
+            "sourceId": "survey"
+          },
+          {
+            "market": "北京",
+            "tag": "养生关注",
+            "value": 94,
+            "n": 50,
+            "sourceId": "survey"
+          },
+          {
+            "market": "北京",
+            "tag": "原生风味",
+            "value": 89,
+            "n": 50,
+            "sourceId": "survey"
+          }
+        ],
+        "metrics": {
+          "taste": 93,
+          "arrival": 92,
+          "fit": 92,
+          "n": 10,
+          "basis": "模拟盲评 A",
+          "sourceId": "batch"
+        },
+        "sources": [
+          {
+            "id": "survey",
+            "title": "演示 · 目标客群盲测问卷",
+            "excerpt": "同一套题目分市场统计认可度。养生仅代表购买偏好。",
+            "date": "2026-12-17"
+          },
+          {
+            "id": "batch",
+            "title": "演示 · 品鉴与到货抽检表",
+            "excerpt": "同批次样品按百分制评估风味、运输完好情况与产地适配性。",
+            "date": "2026-12-17"
+          },
+          {
+            "id": "region",
+            "title": "演示 · 产区踏查与留样",
+            "excerpt": "对照同品种的产区记录及样果表现。",
+            "date": "2026-12-17"
+          },
+          {
+            "id": "peak",
+            "title": "演示 · 逐月试吃对照",
+            "excerpt": "供货与口感分开记录。建议赏味期为 12–次年1月。",
+            "date": "2026-12-17"
+          }
+        ]
+      }
+    },
+    {
+      "id": "m4",
+      "name": "兴津早生蜜橘",
+      "category": "水果",
+      "sub": "柑橘",
+      "goods": "橘子",
+      "varieties": [
+        "兴津早生"
+      ],
+      "province": "浙江",
+      "origin": "浙江 · 澄江街道",
+      "owner": "示例合作社 04",
+      "stage": "待品鉴",
+      "advice": "核对寄样批次与交付日期",
+      "cost": 14.3,
+      "temp": "冷藏",
+      "city": "张家港",
+      "quality": {
+        "sweet": 4.5,
+        "acid": 2.6,
+        "aroma": 4.6,
+        "juice": 4.199999999999999,
+        "brix": 13.8,
+        "textures": [
+          "浓香",
+          "酸甜平衡"
+        ],
+        "basis": "模拟到货盲评",
+        "batch": "演示 R4"
+      },
+      "selection": {
+        "path": [
+          "水果",
+          "柑橘",
+          "橘子"
+        ],
+        "cultivar": "兴津早生",
+        "area": {
+          "province": "浙江",
+          "city": "台州市",
+          "county": "黄岩区",
+          "town": "澄江街道",
+          "lng": 121.21,
+          "lat": 28.63,
+          "precision": "乡镇"
+        },
+        "peak": [
+          11,
+          12
+        ],
+        "harvest": [
+          11,
+          12
+        ],
+        "supply": [
+          10,
+          11,
+          12
+        ],
+        "year": 2026,
+        "method": "露地（示例）",
+        "peakNote": "模拟逐月品鉴，按风味与批次稳定度划定。",
+        "peakSourceId": "peak",
+        "terroir": [
+          {
+            "factor": "温差",
+            "detail": "模拟昼夜温差与酸甜平衡的同期品鉴。",
+            "sourceId": "region"
+          }
+        ],
+        "preferences": [
+          {
+            "market": "江浙沪",
+            "tag": "清甜",
+            "value": 89,
+            "n": 51,
+            "sourceId": "survey"
+          },
+          {
+            "market": "江浙沪",
+            "tag": "养生关注",
+            "value": 92,
+            "n": 51,
+            "sourceId": "survey"
+          },
+          {
+            "market": "江浙沪",
+            "tag": "原生风味",
+            "value": 92,
+            "n": 51,
+            "sourceId": "survey"
+          },
+          {
+            "market": "北京",
+            "tag": "清甜",
+            "value": 95,
+            "n": 51,
+            "sourceId": "survey"
+          },
+          {
+            "market": "北京",
+            "tag": "养生关注",
+            "value": 77,
+            "n": 51,
+            "sourceId": "survey"
+          },
+          {
+            "market": "北京",
+            "tag": "原生风味",
+            "value": 71,
+            "n": 51,
+            "sourceId": "survey"
+          }
+        ],
+        "metrics": {
+          "taste": 94,
+          "arrival": 92,
+          "fit": 90,
+          "n": 11,
+          "basis": "模拟盲评 A",
+          "sourceId": "batch"
+        },
+        "sources": [
+          {
+            "id": "survey",
+            "title": "演示 · 目标客群盲测问卷",
+            "excerpt": "同一套题目分市场统计认可度。养生仅代表购买偏好。",
+            "date": "2026-12-17"
+          },
+          {
+            "id": "batch",
+            "title": "演示 · 品鉴与到货抽检表",
+            "excerpt": "同批次样品按百分制评估风味、运输完好情况与产地适配性。",
+            "date": "2026-12-17"
+          },
+          {
+            "id": "region",
+            "title": "演示 · 产区踏查与留样",
+            "excerpt": "对照同品种的产区记录及样果表现。",
+            "date": "2026-12-17"
+          },
+          {
+            "id": "peak",
+            "title": "演示 · 逐月试吃对照",
+            "excerpt": "供货与口感分开记录。建议赏味期为 11–12月。",
+            "date": "2026-12-17"
+          },
+          {
+            "id": "mockup",
+            "title": "演示 · 包装结构示意",
+            "date": "2026-12-17",
+            "excerpt": "前端绘制的提手礼盒示意图，仅用于检查图片和来源展示。"
+          }
+        ],
+        "images": [
+          {
+            "kind": "包装示意",
+            "caption": "蜜橘礼盒 · 提手与侧面示意，非实际商品包装。",
+            "rights": "本项目绘制",
+            "sourceId": "mockup",
+            "data": "data:image/webp;base64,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"
+          }
+        ]
+      }
+    },
+    {
+      "id": "m7",
+      "name": "日南一号蜜橘",
+      "category": "水果",
+      "sub": "柑橘",
+      "goods": "橘子",
+      "varieties": [
+        "日南一号"
+      ],
+      "province": "浙江",
+      "origin": "浙江 · 桃渚镇",
+      "owner": "示例合作社 07",
+      "stage": "待品鉴",
+      "advice": "核对寄样批次与交付日期",
+      "cost": 15.8,
+      "temp": "冷藏",
+      "city": "张家港",
+      "quality": {
+        "sweet": 4.6,
+        "acid": 2.2,
+        "aroma": 4.6,
+        "juice": 4.3999999999999995,
+        "brix": 13.8,
+        "textures": [
+          "细腻化渣",
+          "清甜"
+        ],
+        "basis": "模拟到货盲评",
+        "batch": "演示 R7"
+      },
+      "selection": {
+        "path": [
+          "水果",
+          "柑橘",
+          "橘子"
+        ],
+        "cultivar": "日南一号",
+        "area": {
+          "province": "浙江",
+          "city": "台州市",
+          "county": "临海市",
+          "town": "桃渚镇",
+          "lng": 121.54,
+          "lat": 28.77,
+          "precision": "乡镇"
+        },
+        "peak": [
+          9,
+          10
+        ],
+        "harvest": [
+          9,
+          10
+        ],
+        "supply": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "year": 2026,
+        "method": "露地（示例）",
+        "peakNote": "模拟逐月品鉴，按风味与批次稳定度划定。",
+        "peakSourceId": "peak",
+        "terroir": [
+          {
+            "factor": "物候",
+            "detail": "模拟早熟样本，延后供应未带来更好的风味。",
+            "sourceId": "region"
+          }
+        ],
+        "preferences": [
+          {
+            "market": "江浙沪",
+            "tag": "清甜",
+            "value": 90,
+            "n": 54,
+            "sourceId": "survey"
+          },
+          {
+            "market": "江浙沪",
+            "tag": "养生关注",
+            "value": 91,
+            "n": 54,
+            "sourceId": "survey"
+          },
+          {
+            "market": "江浙沪",
+            "tag": "原生风味",
+            "value": 91,
+            "n": 54,
+            "sourceId": "survey"
+          },
+          {
+            "market": "北京",
+            "tag": "清甜",
+            "value": 77,
+            "n": 54,
+            "sourceId": "survey"
+          },
+          {
+            "market": "北京",
+            "tag": "养生关注",
+            "value": 90,
+            "n": 54,
+            "sourceId": "survey"
+          },
+          {
+            "market": "北京",
+            "tag": "原生风味",
+            "value": 81,
+            "n": 54,
+            "sourceId": "survey"
+          }
+        ],
+        "metrics": {
+          "taste": 91,
+          "arrival": 92,
+          "fit": 85,
+          "n": 14,
+          "basis": "模拟盲评 A",
+          "sourceId": "batch"
+        },
+        "sources": [
+          {
+            "id": "survey",
+            "title": "演示 · 目标客群盲测问卷",
+            "excerpt": "同一套题目分市场统计认可度。养生仅代表购买偏好。",
+            "date": "2026-12-17"
+          },
+          {
+            "id": "batch",
+            "title": "演示 · 品鉴与到货抽检表",
+            "excerpt": "同批次样品按百分制评估风味、运输完好情况与产地适配性。",
+            "date": "2026-12-17"
+          },
+          {
+            "id": "region",
+            "title": "演示 · 产区踏查与留样",
+            "excerpt": "对照同品种的产区记录及样果表现。",
+            "date": "2026-12-17"
+          },
+          {
+            "id": "peak",
+            "title": "演示 · 逐月试吃对照",
+            "excerpt": "供货与口感分开记录。建议赏味期为 9–10月。",
+            "date": "2026-12-17"
+          }
+        ]
+      }
+    },
+    {
+      "id": "w1",
+      "name": "8424西瓜",
+      "category": "水果",
+      "sub": "瓜果",
+      "goods": "西瓜",
+      "varieties": [
+        "8424"
+      ],
+      "province": "浙江",
+      "origin": "浙江 · 箬横镇",
+      "owner": "示例合作社 08",
+      "stage": "待品鉴",
+      "advice": "核对寄样批次与交付日期",
+      "cost": 16.3,
+      "temp": "冷藏",
+      "city": "张家港",
+      "quality": {
+        "sweet": 4.5,
+        "acid": 0.6,
+        "aroma": 4.3999999999999995,
+        "juice": 4.199999999999999,
+        "brix": 13.3,
+        "textures": [
+          "脆爽",
+          "多汁"
+        ],
+        "basis": "模拟到货盲评",
+        "batch": "演示 R8"
+      },
+      "selection": {
+        "path": [
+          "水果",
+          "瓜果",
+          "西瓜"
+        ],
+        "cultivar": "8424",
+        "area": {
+          "province": "浙江",
+          "city": "台州市",
+          "county": "温岭市",
+          "town": "箬横镇",
+          "lng": 121.53,
+          "lat": 28.39,
+          "precision": "乡镇"
+        },
+        "peak": [
+          6,
+          7
+        ],
+        "harvest": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "supply": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "year": 2026,
+        "method": "露地（示例）",
+        "peakNote": "模拟全年可供应，仅 6–7 月的试吃批次进入赏味推荐。",
+        "peakSourceId": "peak",
+        "terroir": [
+          {
+            "factor": "光热",
+            "detail": "模拟夏季采样，比较中心及边部口感。",
+            "sourceId": "region"
+          }
+        ],
+        "preferences": [
+          {
+            "market": "江浙沪",
+            "tag": "清甜",
+            "value": 93,
+            "n": 55,
+            "sourceId": "survey"
+          },
+          {
+            "market": "江浙沪",
+            "tag": "养生关注",
+            "value": 93,
+            "n": 55,
+            "sourceId": "survey"
+          },
+          {
+            "market": "江浙沪",
+            "tag": "原生风味",
+            "value": 96,
+            "n": 55,
+            "sourceId": "survey"
+          },
+          {
+            "market": "北京",
+            "tag": "清甜",
+            "value": 87,
+            "n": 55,
+            "sourceId": "survey"
+          },
+          {
+            "market": "北京",
+            "tag": "养生关注",
+            "value": 73,
+            "n": 55,
+            "sourceId": "survey"
+          },
+          {
+            "market": "北京",
+            "tag": "原生风味",
+            "value": 95,
+            "n": 55,
+            "sourceId": "survey"
+          }
+        ],
+        "metrics": {
+          "taste": 94,
+          "arrival": 93,
+          "fit": 90,
+          "n": 15,
+          "basis": "模拟盲评 A",
+          "sourceId": "batch"
+        },
+        "sources": [
+          {
+            "id": "survey",
+            "title": "演示 · 目标客群盲测问卷",
+            "excerpt": "同一套题目分市场统计认可度。养生仅代表购买偏好。",
+            "date": "2026-12-17"
+          },
+          {
+            "id": "batch",
+            "title": "演示 · 品鉴与到货抽检表",
+            "excerpt": "同批次样品按百分制评估风味、运输完好情况与产地适配性。",
+            "date": "2026-12-17"
+          },
+          {
+            "id": "region",
+            "title": "演示 · 产区踏查与留样",
+            "excerpt": "对照同品种的产区记录及样果表现。",
+            "date": "2026-12-17"
+          },
+          {
+            "id": "peak",
+            "title": "演示 · 逐月试吃对照",
+            "excerpt": "供货与口感分开记录。建议赏味期为 6–7月。",
+            "date": "2026-12-17"
+          }
+        ]
+      }
+    },
+    {
+      "id": "w2",
+      "name": "美都西瓜",
+      "category": "水果",
+      "sub": "瓜果",
+      "goods": "西瓜",
+      "varieties": [
+        "美都"
+      ],
+      "province": "上海",
+      "origin": "上海 · 书院镇",
+      "owner": "示例合作社 09",
+      "stage": "待品鉴",
+      "advice": "核对寄样批次与交付日期",
+      "cost": 16.8,
+      "temp": "冷藏",
+      "city": "张家港",
+      "quality": {
+        "sweet": 4.2,
+        "acid": 0.6,
+        "aroma": 4.199999999999999,
+        "juice": 4.8,
+        "brix": 12.8,
+        "textures": [
+          "脆爽",
+          "多汁"
+        ],
+        "basis": "模拟到货盲评",
+        "batch": "演示 R9"
+      },
+      "selection": {
+        "path": [
+          "水果",
+          "瓜果",
+          "西瓜"
+        ],
+        "cultivar": "美都",
+        "area": {
+          "province": "上海",
+          "city": "上海市",
+          "county": "浦东新区",
+          "town": "书院镇",
+          "lng": 121.86,
+          "lat": 30.97,
+          "precision": "乡镇"
+        },
+        "peak": [
+          5,
+          6
+        ],
+        "harvest": [
+          5,
+          6
+        ],
+        "supply": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "year": 2026,
+        "method": "露地（示例）",
+        "peakNote": "模拟逐月品鉴，按风味与批次稳定度划定。",
+        "peakSourceId": "peak",
+        "terroir": [
+          {
+            "factor": "土壤",
+            "detail": "模拟沙质土壤样本，记录果肉脆度和运输损耗。",
+            "sourceId": "region"
+          }
+        ],
+        "preferences": [
+          {
+            "market": "江浙沪",
+            "tag": "清甜",
+            "value": 88,
+            "n": 56,
+            "sourceId": "survey"
+          },
+          {
+            "market": "江浙沪",
+            "tag": "养生关注",
+            "value": 85,
+            "n": 56,
+            "sourceId": "survey"
+          },
+          {
+            "market": "江浙沪",
+            "tag": "原生风味",
+            "value": 87,
+            "n": 56,
+            "sourceId": "survey"
+          },
+          {
+            "market": "北京",
+            "tag": "清甜",
+            "value": 97,
+            "n": 56,
+            "sourceId": "survey"
+          },
+          {
+            "market": "北京",
+            "tag": "养生关注",
+            "value": 72,
+            "n": 56,
+            "sourceId": "survey"
+          },
+          {
+            "market": "北京",
+            "tag": "原生风味",
+            "value": 77,
+            "n": 56,
+            "sourceId": "survey"
+          }
+        ],
+        "metrics": {
+          "taste": 91,
+          "arrival": 91,
+          "fit": 94,
+          "n": 16,
+          "basis": "模拟盲评 A",
+          "sourceId": "batch"
+        },
+        "sources": [
+          {
+            "id": "survey",
+            "title": "演示 · 目标客群盲测问卷",
+            "excerpt": "同一套题目分市场统计认可度。养生仅代表购买偏好。",
+            "date": "2026-12-17"
+          },
+          {
+            "id": "batch",
+            "title": "演示 · 品鉴与到货抽检表",
+            "excerpt": "同批次样品按百分制评估风味、运输完好情况与产地适配性。",
+            "date": "2026-12-17"
+          },
+          {
+            "id": "region",
+            "title": "演示 · 产区踏查与留样",
+            "excerpt": "对照同品种的产区记录及样果表现。",
+            "date": "2026-12-17"
+          },
+          {
+            "id": "peak",
+            "title": "演示 · 逐月试吃对照",
+            "excerpt": "供货与口感分开记录。建议赏味期为 5–6月。",
+            "date": "2026-12-17"
+          }
+        ]
+      }
+    }
+  ],
+  "catalog": [
+    {
+      "path": [
+        "水果",
+        "柑橘",
+        "橘子"
+      ],
+      "aliases": [
+        "桔子"
+      ],
+      "cultivars": [
+        "宫川早生",
+        "兴津早生",
+        "日南一号"
+      ]
+    },
+    {
+      "path": [
+        "水果",
+        "瓜果",
+        "西瓜"
+      ],
+      "aliases": [],
+      "cultivars": [
+        "8424",
+        "美都"
+      ]
+    }
+  ]
+}

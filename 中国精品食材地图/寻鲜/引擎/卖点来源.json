@@ -1,0 +1,44 @@
+[
+  {
+    "kind": "heritage",
+    "url": "https://www.ihchina.cn/project_details/14635.html"
+  },
+  {
+    "kind": "guide",
+    "url": "https://guide.michelin.com/sg/zh_CN/shanghai-municipality/shanghai/restaurant/yong-fu-hongkou",
+    "record": {
+      "restaurant": "甬府 (虹口)",
+      "excerpt": "黄鱼、白蟹等每天从浙江东海直接引入",
+      "checked": "2026-12-17"
+    }
+  },
+  {
+    "kind": "guide",
+    "url": "https://guide.michelin.com/sg/zh_CN/shanghai-municipality/shanghai/restaurant/yong-fu",
+    "record": {
+      "restaurant": "甬府 (黄浦)",
+      "excerpt": "三月到五月期间，更有机会品尝来自宁海的蛏子",
+      "checked": "2026-12-17"
+    }
+  },
+  {
+    "kind": "film",
+    "url": "https://tv.cctv.com/2016/09/05/VIDEy1UxMyYwbeTF6wbdJy6q160905.shtml"
+  },
+  {
+    "kind": "film",
+    "url": "https://tv.cctv.com/2014/05/02/VIDE1399036518960528.shtml"
+  },
+  {
+    "kind": "agriculture",
+    "url": "https://shsys.moa.gov.cn/gzdt/202309/t20230921_6436985.htm"
+  },
+  {
+    "kind": "registry",
+    "url": "https://www.cnipa.gov.cn/art/2023/10/17/art_575_188020.html"
+  },
+  {
+    "kind": "press",
+    "url": "https://nynct.hlj.gov.cn/nynct/c115380/202604/c00_31932790.shtml"
+  }
+]

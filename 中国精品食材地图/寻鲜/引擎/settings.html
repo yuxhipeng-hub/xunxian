@@ -1,0 +1,238 @@
+<style>
+/* Desktop-only settings share the workbench palette, controls and type scale. */
+.prefs{font:inherit;color:var(--text);background:var(--panel);border-color:var(--line-strong);font-size:14px}
+#settingsPanel{width:min(790px,94%);height:min(610px,91dvh)}
+#settingsEditor{width:min(496px,92%);max-height:92dvh}
+.prefs .dh,.prefs .df{padding:14px 22px;gap:10px}
+#settingsPanel .dh{border:0;padding-bottom:6px}
+.prefs .dh h2{flex:1}
+.prefs .db{flex:1;padding:0 22px 16px;min-height:0;scrollbar-width:thin}
+#settingsEditor .db{padding-block:18px}
+.prefs .line,.prefs .right,.prefs .lead,.prefs .template,.prefs .check{display:flex;align-items:center;gap:10px}
+.prefs .lead{justify-content:space-between;gap:16px;padding:17px 0 8px}
+.prefs .line{padding:15px 0;gap:14px}
+.prefs .line+.line,.prefs .group+.group,.prefs .dataList>div+div{border-top:1px solid var(--divider)}
+.prefs .grow{flex:1;min-width:0}
+.prefs .right{justify-content:flex-end;gap:6px}
+.prefs .db :is(h2,h3){margin:0;font-size:15px;font-weight:600}
+.prefs .db strong{font-weight:550;font-size:14px}
+.prefs .sub,.prefs .faint,.prefs .pill,.prefs .template small,.prefs .quiet{margin:2px 0 0;color:var(--text-secondary);font-size:12px;line-height:1.65}
+.prefs .sub{font-size:13px}
+.prefs .pill{white-space:nowrap}
+.prefs .cut{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.prefs .ico{display:flex;align-items:center;justify-content:center;color:var(--text-secondary);width:22px;flex:none}
+.prefs .ico .ic{width:19px;height:19px}
+.prefs .btn{height:34px;padding:0 12px}
+.prefs .btn.compact{height:30px;padding:0 9px;background:transparent;color:var(--apple-action-text);font-weight:500}
+.prefs .btn.compact:hover{background:var(--panel-hover)}
+.prefs .btn.danger{color:var(--apple-danger-text,var(--danger))}
+.prefs .btn.danger:hover{background:var(--apple-danger-surface)}
+.prefs .btn:disabled,.prefs button:disabled{cursor:default;opacity:.55}
+.prefs .switch{width:40px;height:24px;border:0;border-radius:14px;padding:3px;background:var(--text-tertiary);cursor:pointer}
+.prefs .switch:after{content:"";display:block;width:18px;height:18px;border-radius:50%;background:var(--apple-action-contrast)}
+.prefs .switch[aria-checked=true]{background:var(--apple-action)}
+.prefs .switch[aria-checked=true]:after{transform:translateX(16px)}
+.prefs .templates{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
+.prefs .template{padding:12px 6px;border:0;background:transparent;border-radius:var(--radius-sm);text-align:left;cursor:pointer;color:var(--text)}
+.prefs .template:hover{background:var(--panel-hover)}
+.prefs .template .go{margin-left:auto;color:var(--text-secondary)}
+.prefs .template .go .ic{width:15px;height:15px}
+.prefs .dataList>div{padding:12px 0}
+.prefs .dataList p{margin:3px 0 0}
+.prefs .field{display:grid;gap:5px;font-size:13px;font-weight:500;color:var(--text);margin:0 0 12px}
+.prefs .ctrl{font:inherit;min-width:0;width:100%;height:36px;padding:0 10px;background:var(--panel-raised);color:var(--text);border:1px solid var(--line-strong);border-radius:var(--radius-sm)}
+.prefs .ctrl:read-only:not(select){color:var(--text-secondary)}
+.prefs .line select{max-width:254px}
+.prefs .ctrl:focus-visible{outline-color:var(--apple-action)}
+.prefs .check{font-size:13px;gap:6px;margin-bottom:8px}
+.prefs .check input{accent-color:var(--apple-action);width:16px;height:16px}
+.prefs .positive{color:var(--fresh)}
+.prefs .caution,.prefs [role=alert]{color:var(--apple-danger-text,var(--danger))}
+#cfg-tabs{margin-inline:22px;border-bottom:1px solid var(--line);gap:24px}
+#cfg-tabs button{font-size:14px;height:40px}
+#cfg-tabs button[aria-pressed=true]{border-color:currentColor;color:var(--apple-action-text)}
+#cfg-status{display:flex;align-items:center;gap:7px;margin-right:auto;min-width:0;color:var(--text-secondary);font-size:13px}
+#cfg-status .ic{width:16px;height:16px}
+#cfg-warning{font-size:13px;overflow-wrap:anywhere;margin-right:auto}
+#cfg-warning:empty{display:none}
+@media(max-height:680px){
+ .prefs .dh,.prefs .df{padding-block:10px}
+ .prefs .line{padding-block:11px}
+ .prefs .lead{padding-block:12px 6px}
+ .prefs .template{padding-block:8px}
+ #settingsEditor .db{padding-block:12px}
+ .prefs .field{gap:4px;margin-bottom:9px}
+}
+</style>
+<dialog id="settingsPanel" class="prefs" aria-labelledby="cfg-title">
+ <div class="dh"><h2 id="cfg-title">设置</h2>
+  <button class="square" type="button" data-act="theme" aria-label="切换主题" title="切换主题"><svg class="ic" aria-hidden="true"><use href="#iSunMoon"/></svg></button>
+  <button class="square" type="button" data-act="close" aria-label="关闭设置" title="关闭设置"><svg class="ic" aria-hidden="true"><use href="#iX"/></svg></button>
+ </div>
+ <div id="cfg-tabs" class="gh-modes" role="group" aria-label="设置分类"></div>
+ <div class="db" id="cfg-area"></div>
+ <div class="df"><div id="cfg-status" role="status"></div><button class="btn primary" type="button" data-act="close">完成</button></div>
+</dialog>
+<dialog id="settingsEditor" class="prefs" aria-labelledby="cfg-dtitle">
+ <div class="dh"><h2 id="cfg-dtitle"></h2></div>
+ <div class="db" id="cfg-fields"></div>
+ <div class="df"><div id="cfg-warning" role="alert"></div><button class="btn" type="button" data-act="cancel">取消</button><button type="button" class="btn primary" id="cfg-confirm" data-act="confirm">确认</button></div>
+</dialog>
+<script>
+;(()=>{
+ const panel=document.getElementById('settingsPanel'),editor=document.getElementById('settingsEditor')
+ const $=id=>document.getElementById('cfg-'+id)
+ const ico=icon
+const square=n=>'<span class="ico">'+ico(n)+'</span>'
+const button=(act,label,cls='btn',id='')=>'<button data-act="'+act+'" data-id="'+esc(id)+'" class="'+cls+'">'+label+'</button>'
+const names={chat:'模型分析',search:'网页搜索',fetch:'正文抓取'}
+const labels={chat:'公开需求、公开网页摘录和检索词',search:'模型生成的检索词、追查用的公开名称',fetch:'入选的公开网页地址'}
+const icons={chat:'Layers',search:'Search',fetch:'BookOpen',compatible:'Link2',deepseek:'Compass',local:'LayoutGrid',tavily:'Radar'}
+const roleNames=p=>S.types[p.kind].roles.map(k=>names[k]).join('、')
+const profile=id=>S.profiles.find(p=>p.id===id)
+ let S,tab='profiles',pending='',callback,editing,tests={},reload=false
+ const host=window.chrome.webview
+ function status(message=''){
+  $('status').innerHTML=message?esc(message):ico('ShieldCheck')+'连接与密钥在本机加密保存'
+ }
+ function call(action,data={},msg='正在保存…'){
+  if(pending||!panel.open)return
+  pending=action
+  for(const b of document.querySelectorAll('.prefs button,.prefs .ctrl'))b.disabled=true
+  if(editor.open)$('warning').textContent=msg
+  else status(msg)
+  host.postMessage({panel:'settings',action,data:{revision:S.revision,...data}})
+ }
+ function close(){
+  if(!pending&&panel.open&&!editor.open)window.openPanel('workbench')
+ }
+ host.addEventListener('message',event=>{
+  const r=event.data
+  if(r.panel!=='settings')return
+  if(r.opened===false){
+   const changed=lookup.config?.revision!==r.config.revision
+   lookup.config=r.config
+   panel.close()
+   $('area').replaceChildren()
+   S=null;tests={};editing=null
+   if(changed){
+    lookup.auto=false;lookup.queued='';lookup.done.clear();lookup.error=''
+    if(modal.open&&modal.classList.contains('branch-dialog')&&lookup.draft)openBranchSearch(lookup.draft.path,lookup.draft.newOnly)
+    else if(modal.open&&document.getElementById('dialogTitle').textContent==='连接检索服务')modal.close()
+   }
+   if(reload){
+    lookup.branchResult=null;lookup.auto=false
+    if(canLookup())readLocalDelta()
+   }else if(changed)paintLookup()
+   return
+  }
+  if(r.opened){
+   tab='profiles';reload=false;S=r.result;lookup.config=r.config
+   render();panel.showModal();$('area').scrollTop=0
+   $('tabs').querySelector('[aria-pressed=true]').focus({preventScroll:true})
+   return
+  }
+  if(!panel.open)return
+  if(r.progress){status(r.progress);return}
+  const act=pending;pending=''
+  for(const b of document.querySelectorAll('.prefs button,.prefs .ctrl'))b.disabled=false
+  if(r.error){
+   if(editor.open){$('warning').textContent=r.error;$('confirm').textContent='重试'}
+   else status(r.error)
+   return
+  }
+  if(editor.open)editor.close()
+  if(act==='test')tests[editing.id]=r.result
+  else S=r.result
+  if(act==='save'||act==='delete')tests={}
+  if(act==='forget')reload=true
+  render()
+  status(({save:'连接已在本机加密保存',delete:'连接及关联的密钥已删除',assign:'已更新任务分配',bind:'已保存任务分配',enable:S.enabled?'已允许调用外部 API':'已关闭外部 API',forget:'已移除本机检索记录',test:'连接测试结束'})[act])
+ })
+ function render(){
+  $('tabs').innerHTML=[['profiles','API 连接'],['routes','任务分配'],['privacy','数据与安全']].map(([v,l])=>
+   '<button type="button" data-act="tab" data-id="'+v+'" aria-pressed="'+(tab===v)+'">'+l+'</button>').join('')
+  $('area').innerHTML=({profiles,routes,privacy})[tab]()
+  status()
+ }
+ function switchCard(){
+  return '<div class="group line">'+square('ShieldCheck')+'<div class="grow"><strong>允许调用外部 API</strong><p class="sub">'+(S.enabled?'联网检索、连接测试和自动补查会使用已分配的服务。':'关闭后仍可浏览本地资料、编辑连接和测试本机模型。')+'</p></div><button aria-label="允许调用外部 API" role="switch" aria-checked="'+S.enabled+'" class="switch" data-act="enable"></button></div>'
+ }
+function profiles(){
+ const list=S.profiles.map(p=>{
+  const roles=Object.keys(names).filter(k=>S.routes[k]===p.id).map(k=>names[k])
+  const test=tests[p.id]
+  return '<div class="line">'+square(icons[p.kind])+'<div class="grow"><div class="row"><strong class="cut">'+esc(p.label)+'</strong><span class="pill">'+(p.hasKey?'密钥已配置':'本机免密')+'</span></div><p class="sub cut" title="'+esc(p.url)+'">'+esc(p.url)+(p.model?'　·　'+esc(p.model):'')+'</p><div class="faint">'+(roles.length?'当前用于 '+roles.join('、'):'未分配')+'</div>'+
+  (test?'<div class="sub">'+test.checks.map(c=>'<span class="'+(c.ok?'positive':'caution')+'">'+names[c.role]+' '+esc(c.message)+'</span>').join('　')+' · '+test.seconds+' 秒</div>':'')+'</div><div class="right">'+button('test','测试','btn compact',p.id)+button('assign','使用','btn compact',p.id)+button('edit',ico('Pencil')+'编辑','btn compact',p.id)+button('delete','删除','btn danger compact',p.id)+'</div></div>'
+ }).join('')
+ return switchCard()+'<section class="group"><div class="lead"><h2>我的连接</h2>'+button('add','＋ 添加连接','btn primary')+'</div>'+
+ (list||'<p class="sub">尚未添加连接。可选择下方模板，或添加兼容服务。</p>')+'</section>'+
+ '<section class="group"><div class="lead"><h3>服务模板</h3>'+button('tab','分配任务 '+ico('ChevronRight'),'text','routes')+'</div><div class="templates">'+Object.entries(S.types).map(([k,t])=>button('preset',square(icons[k])+'<span><strong>'+esc(t.title)+'</strong><small>'+({compatible:'自定义接口地址和模型',local:'本机运行，无需密钥',deepseek:'模型分析、搜索与抓取',tavily:'网页搜索和正文抓取'})[k]+'</small></span><span class="go">'+ico('ChevronRight')+'</span>','template',k)).join('')+'</div></section>'
+}
+function routes(){
+ return '<div class="lead"><p class="sub">为每项任务指定连接。服务失败时不会自动切换到其他地址。</p></div><div>'+
+ Object.entries(names).map(([r,l])=>'<div class="line">'+square(icons[r])+'<div class="grow"><strong>'+l+'</strong><p class="sub">'+labels[r]+'</p></div><select id="cfg-route-'+r+'" aria-label="'+l+'" class="ctrl"><option value="">未分配</option>'+S.profiles.filter(p=>S.types[p.kind].roles.includes(r)).map(p=>'<option value="'+esc(p.id)+'" '+(S.routes[r]===p.id?'selected':'')+'>'+esc(p.label)+'</option>').join('')+'</select></div>').join('')+'</div><div class="right">'+button('tab','管理连接','btn','profiles')+button('bind','保存分配','btn primary')+'</div>'
+}
+function privacy(){
+ return switchCard()+'<section class="group dataList"><div><strong>连接与密钥</strong><p>密钥由当前 Windows 账户加密保存，编辑连接时不会显示原密钥。</p></div><div><strong>内部备注与检索记录</strong><p>检索记录保存在本机加密文件中。单独导出的 HTML、JSON 和买手记录需要自行保管。</p></div><div><strong>发送给外部服务的内容</strong><p>检索时会发送公开食材名称、检索词和网页资料。请勿在公开查询中填写客户信息、采购底价或合同内容。</p></div></section>'+
+ '<div class="group line"><div class="grow"><strong>最近一次联网检索</strong><p class="sub">'+(S.last?esc(S.last.slice(0,16).replace('T',' ')):'暂无保存的结果')+'</p></div>'+(S.last?button('forget','删除结果和备注','btn danger'):'')+'</div>'
+}
+function dialog(title,html,ok,fn){
+ $('dtitle').textContent=title;$('fields').innerHTML=html;$('warning').textContent='';$('confirm').textContent=ok;callback=fn
+ if(!editor.open)editor.showModal()
+}
+function edit(kind,prior){
+ const spec=S.types[kind],existing=prior?.kind===kind?prior:null
+ const custom=kind==='compatible'||kind==='local'
+ dialog(prior?'编辑连接':'添加连接',
+ '<label class="field">服务类型<select class="ctrl" id="cfg-kind">'+Object.entries(S.types).map(([v,t])=>'<option '+(v===kind?'selected':'')+' value="'+v+'">'+esc(t.title)+'</option>').join('')+'</select></label>'+
+ '<label class="field">连接名称<input class="ctrl" id="cfg-label" autocomplete="off" maxlength="36" value="'+esc(existing?.label||spec.title)+'"></label>'+
+ '<label class="field">接口根地址 · Base URL<input class="ctrl" id="cfg-url" autocomplete="off" spellcheck="false" '+(custom?'':'readonly')+' placeholder="https://example.com/v1" value="'+esc(existing?.url||spec.url)+'"></label>'+
+ (spec.roles.includes('chat')?'<label class="field">模型 ID<input class="ctrl" id="cfg-model" autocomplete="off" spellcheck="false" value="'+esc(existing?.model||spec.model)+'" placeholder="填写服务商提供的模型 ID"></label>':'')+
+ (kind!=='local'?'<label class="field">API Key<input class="ctrl" type="password" autocomplete="new-password" maxlength="500" id="cfg-secret" placeholder="'+(existing?.hasKey?'已加密保存，留空表示保留':'仅输入密钥，不含 Bearer 前缀')+'"></label>':'')+
+ (custom?'<label class="check"><input id="cfg-jsonMode" type="checkbox" '+(existing?.jsonMode?'checked':'')+'>启用 JSON 响应格式参数</label>':'')+
+ '<p class="sub">'+(kind==='local'?'请输入本机运行的 Chat Completions 服务地址。':custom?'密钥仅发往以上域名，请核对地址。改变地址时须重新输入密钥。':'使用服务商官方地址。保存不会发起请求。')+'</p>',
+ '保存连接',()=>{
+  let url=$('url').value.trim(),key=$('secret')?.value.trim()||''
+  if(existing?.hasKey&&!key&&url!==existing.url){$('warning').textContent='更改地址须重新输入密钥。';return}
+  const data={kind,id:prior?.id||'',url,key,label:$('label').value.trim(),model:$('model')?.value.trim()||'',jsonMode:!!$('jsonMode')?.checked}
+  if($('secret'))$('secret').value=''
+  call('save',data)
+ })
+ $('kind').onchange=()=>edit($('kind').value,prior)
+}
+editor.addEventListener('close',()=>{if(!editor.open){$('fields').replaceChildren();callback=null}})
+editor.addEventListener('cancel',e=>{if(pending)e.preventDefault()})
+ panel.addEventListener('cancel',ev=>{ev.preventDefault();close()})
+ for(const root of [panel,editor]){
+  root.addEventListener('keydown',ev=>ev.stopPropagation())
+  root.addEventListener('click',handleSettings)
+ }
+ function handleSettings(ev){
+  ev.stopPropagation()
+ const btn=ev.target.closest('button[data-act]')
+ if(!btn||pending)return
+ const {act,id}=btn.dataset,p=profile(id)
+  if(act==='close')return close()
+  if(act==='theme')return handle('theme','')
+  if(act==='tab'){tab=id;render();$('area').scrollTop=0;$('tabs').querySelector('[aria-pressed=true]').focus({preventScroll:true});return}
+ if(act==='enable'){
+   if(S.enabled)call('enable',{enabled:false})
+   else dialog('允许调用外部 API？','<p>模型会接收公开需求和网页摘录。搜索和抓取服务分别接收检索词和网页地址。点击测试、发起检索或开启本次窗口自动补查后才会调用，可能产生服务商费用。</p>','允许调用',()=>call('enable',{enabled:true}))
+ }
+ if(act==='add'||act==='preset')edit(id||'compatible')
+ if(act==='edit')edit(p.kind,p)
+ if(act==='delete')dialog('删除「'+p.label+'」？','<p>本机保存的密钥和对应任务分配会一起删除。服务商账户中的密钥仍然有效。</p>','删除连接',()=>call('delete',{id}))
+ if(act==='assign')dialog('使用「'+p.label+'」？','<p>将以下任务分配给该连接，替换这些任务原来的选择。</p><h3>'+roleNames(p)+'</h3><p>'+esc(p.url)+'</p>','确认使用',()=>call('assign',{id}))
+ if(act==='bind')call('bind',{routes:Object.fromEntries(Object.keys(names).map(k=>[k,$('route-'+k).value]))})
+ if(act==='test'){
+  if(!S.enabled&&p.kind!=='local'){status('外部 API 已关闭，请先打开上方开关。');return}
+  editing=p
+  dialog('测试「'+p.label+'」','<p>'+esc(p.url)+'</p><h3>'+roleNames(p)+'</h3><p>'+S.types[p.kind].roles.map(k=>({chat:'JSON 格式测试',search:'搜索“时令水果”',fetch:'读取农业农村部首页'})[k]).join('，')+'。不会发送你的需求、备注或现有结果。测试可能计费。</p>','开始测试',()=>{$('confirm').textContent='正在测试…';call('test',{id,confirmed:true},'正在测试服务…')})
+ }
+ if(act==='forget')dialog('删除本机检索结果和备注？','<p>将删除本机最近一次手写检索与工作台自动检索记录，保留 API 连接和旧版公开资料。</p>','确认删除',()=>call('forget'))
+ if(act==='confirm'&&callback)callback()
+ if(act==='cancel')editor.close()
+ }
+})()
+</script>

@@ -1,0 +1,23 @@
+{
+  "schema": "xunxian-request-1",
+  "query": "脐橙",
+  "path": [
+    "水果",
+    "柑橘",
+    "橙子"
+  ],
+  "market": "江浙沪",
+  "tags": [],
+  "mode": "综合匹配",
+  "year": "2026",
+  "month": 12,
+  "requirements": {},
+  "need": [
+    "同品种同产区同规格连续批发报价",
+    "带样本量、时间范围和来源的口碑评价",
+    "高频反馈及负面主题"
+  ],
+  "asOf": "2026-12-17",
+  "productId": "fruit-b4fedd919e2611b3a22f",
+  "area": "江西 · 赣州市 · 信丰县"
+}

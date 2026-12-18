@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>寻鲜 · 时令选品</title>
+<style>/*STYLE*/</style></head>
+<body data-theme="light">
+<!--ICONS-->
+<a class="skip-link" href="#view">跳到主要内容</a>
+<div id="app">
+ <aside class="sidebar">
+  <div class="brand"><div class="brand-wordmark" aria-hidden="true">zp</div><div class="brand-copy"><strong>ZP Workbench</strong><span>LOCAL WORKSPACE</span></div></div>
+  <nav class="nav" id="nav" aria-label="主导航"></nav>
+  <div class="sidebar-foot"><button id="tempBackup" type="button" class="text" hidden data-a="backup" data-k="" title="仅当前窗口保留修改，关闭前请导出买手记录">仅本次有效 · 导出记录</button><p class="rail-footnote">LOCAL ONLY · WINDOWS X64</p></div>
+ </aside>
+ <div class="shell">
+  <header class="topbar">
+   <div class="topbar-heading"><div class="route-marker" aria-hidden="true"><span></span></div><div><p class="eyebrow" id="pageEyebrow">寻鲜</p><h1 id="pageTitle">时令选品</h1><p class="page-summary" id="pageSummary"></p></div></div>
+   <div class="topbar-actions" id="tools"><span class="local-time" id="localTime"></span><span class="preview-badge" id="previewBadge">演示数据</span><button type="button" data-a="theme" data-k="" class="icon-button" title="切换主题" aria-label="切换主题"><svg class="ic" aria-hidden="true"><use href="#iSunMoon"></use></svg></button></div>
+  </header>
+  <main class="view" id="view" tabindex="-1"><div class="workbench-canvas route-canvas" id="main" data-route-canvas></div></main>
+ </div>
+</div>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog><div id="toast" role="status"></div>
+<input type="file" accept=".json,application/json" hidden id="file">
+<script>
+'use strict';
+/*SCRIPT*/
+</script></body></html>

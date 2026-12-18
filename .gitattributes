@@ -1,0 +1,5 @@
+* -text
+*.cmd text eol=crlf
+*.gz binary
+*.ico binary
+*.png binary

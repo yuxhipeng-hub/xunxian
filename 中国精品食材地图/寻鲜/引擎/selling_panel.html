@@ -1,0 +1,171 @@
+<style>
+#sellingBtn,#sellingPanel{--sp-blue:var(--accent-strong,var(--info,#2563c4));--sp-soft:var(--accent-soft,var(--info-soft,#eaf3ff));--sp-muted:var(--muted,var(--text-secondary,#697287))}
+#sellingBtn{display:inline-flex;align-items:center;gap:8px;flex:none;white-space:nowrap;font-size:13px;font-weight:600;background:var(--sp-soft);color:var(--sp-blue);height:34px;border-radius:9px;padding:0 13px;cursor:pointer;border:0}
+#sellingBtn[hidden]{display:none}
+#sellingBtn svg{width:16px;height:16px}
+#nav+#sellingBtn{margin:10px 15px;justify-content:center}
+#sellingPanel{position:fixed;inset:0;margin:auto;width:min(1090px,95vw);height:min(775px,92dvh);max-width:none;max-height:none;border:1px solid var(--line);border-radius:16px;box-shadow:0 25px 95px #080f2833;overflow:hidden;background:var(--panel);color:var(--text);font-size:14px;padding:0;line-height:1.6;text-align:left}
+#sellingPanel:not([open]){display:none}
+#sellingPanel[open]{display:flex;flex-direction:column}
+#sellingPanel::backdrop{background:#10182d5c}
+#sellingPanel .sp-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#sellingPanel .sp-head{justify-content:space-between;padding:20px 24px 12px}
+#sellingPanel h2,#sellingPanel h3{margin:0 0 4px;font-size:21px;line-height:1.5;font-weight:650;letter-spacing:0}
+#sellingPanel h3{font-size:24px;margin:10px 0 2px}
+#sellingPanel .sp-meta{font-size:13px;color:var(--sp-muted);line-height:1.75;overflow-wrap:anywhere}
+#sellingPanel .sp-filters{padding:4px 24px 17px}
+#sellingPanel :is(button,input,select,a){font:inherit;color:inherit;box-sizing:border-box;text-decoration:none}
+#sellingPanel :is(button,input,select,a):not(.sp-row){background:var(--panel);border:1px solid var(--line);padding:6px 12px;min-height:35px;height:auto;border-radius:8px;font-size:13px;line-height:1.6}
+#sellingPanel :is(button,select,a){cursor:pointer}
+#sellingPanel :is(button,a):hover,#sellingBtn:hover{filter:brightness(.96)}
+#sellingPanel #spQuery{flex:1;min-width:165px}
+#sellingPanel .sp-grid{min-height:0;flex:1;display:grid;grid-template-columns:36% 1fr;border-top:1px solid var(--line)}
+#sellingPanel #spList{overflow:auto;padding:9px;border-right:1px solid var(--line)}
+#sellingPanel button.sp-row{display:block;text-align:left;white-space:normal;height:auto;padding:12px 14px;border-radius:10px;width:100%;border:0;line-height:1.6;background:transparent}
+#sellingPanel .sp-row:hover{background:var(--panel-hover)}
+#sellingPanel .sp-row[aria-pressed=true]{background:var(--sp-soft);color:var(--sp-blue)}
+#sellingPanel .sp-row span{display:block;font-size:12px;line-height:1.65;color:var(--sp-muted);text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#sellingPanel .sp-row b{font-size:15px;font-weight:600;display:block;margin:2px 0}
+#sellingPanel #spDetail{overflow:auto;padding:25px 30px;overflow-wrap:anywhere;user-select:text}
+#sellingPanel .sp-badge{background:var(--sp-soft);color:var(--sp-blue);padding:3px 9px;font-size:12px;border-radius:6px;font-weight:550}
+#sellingPanel .sp-fact{margin:20px 0 18px;font-size:16px;line-height:1.8}
+#sellingPanel .sp-quote{border-left:3px solid var(--line-strong);margin:0 0 12px;padding:3px 15px;line-height:1.85}
+#sellingPanel .sp-callout{margin:23px 0 18px;padding:15px 17px;background:var(--panel-raised);border-radius:10px;line-height:1.75}
+#sellingPanel .sp-callout b{display:block;margin-bottom:4px;font-weight:600}
+#sellingPanel a.sp-link{color:var(--sp-blue);display:inline-block}
+#sellingPanel button.sp-go{background:var(--sp-blue);color:var(--panel);border:1px solid transparent}
+#sellingPanel #spFoot{border-top:1px solid var(--line);padding:12px 24px;justify-content:space-between;gap:6px}
+#sellingPanel #spLog{overflow:auto;padding:18px 24px;flex:1;border-top:1px solid var(--line)}
+#sellingPanel .sp-logrow{padding:12px 0;justify-content:space-between;border-bottom:1px solid var(--line)}
+#sellingPanel [hidden]{display:none!important}
+@media(max-width:750px){#sellingPanel .sp-grid{grid-template-columns:1fr;grid-template-rows:30% 1fr}#sellingPanel #spDetail{border-top:1px solid var(--line);padding:16px}#sellingPanel .sp-head,#sellingPanel .sp-filters,#sellingPanel #spFoot{padding:10px 14px}#sellingBtn{padding:0 9px}#sellingBtn svg{display:none}}
+</style>
+<dialog id="sellingPanel" aria-labelledby="spTitle">
+ <div class="sp-head sp-line"><div><h2 id="spTitle">知名卖点</h2><div class="sp-meta" id="spSummary"></div></div><button id="spClose" type="button">关闭</button></div>
+ <div class="sp-filters sp-line" id="spFilters">
+  <input id="spQuery" type="search" placeholder="搜索食材、产区、企业或指南" aria-label="搜索卖点" autocomplete="off">
+  <select id="spTag" aria-label="卖点方向"></select><select id="spStatus" aria-label="证据状态"></select>
+  <button id="spReset" type="button">重置</button>
+ </div>
+ <div class="sp-grid" id="spGrid"><div id="spList" aria-label="卖点列表"></div><div id="spDetail"></div></div>
+ <div id="spLog" hidden></div>
+ <div id="spFoot" class="sp-line"><span class="sp-meta" id="spFootText"></span><button id="spChecks" type="button">来源检查</button></div>
+</dialog>
+<script>
+;(()=>{
+ const payload=/*SELL_DATA*/null
+ const rows=payload.records, byId=id=>document.getElementById(id)
+ const panel=byId('sellingPanel'),list=byId('spList'),details=byId('spDetail'),query=byId('spQuery'),tags=byId('spTag'),status=byId('spStatus')
+ const add=(parent,tag,cls,value)=>{
+   const n=document.createElement(tag)
+   n.className=cls
+   if(value!=null)n.textContent=value
+   parent.append(n)
+   return n
+ }
+ function link(parent,url){
+   const a=add(parent,'a','sp-link','查看原文 ↗')
+   a.href=url;a.target='_blank';a.rel='noopener noreferrer'
+ }
+ const button=document.createElement('button')
+ button.id='sellingBtn';button.type='button'
+ button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h9l9 9-8 8-10-10Z"/><circle cx="8" cy="9" r="1.4"/></svg>'
+ const label=add(button,'span','')
+ function updateButton(){
+   button.hidden=rows.length===0
+   label.textContent='知名卖点 · '+rows.length
+ }
+ updateButton()
+ if(byId('tools'))byId('tools').prepend(button)
+ else byId('nav').after(button)
+ function options(select,key,title){
+   select.add(new Option(title,''))
+   for(const name of new Set(rows.map(x=>x[key])))select.add(new Option(name+' · '+rows.filter(x=>x[key]===name).length,name))
+ }
+ options(tags,'tag','全部卖点')
+ options(status,'status','全部证据')
+ window.addEventListener('buyer-points',event=>{
+   rows.splice(0,rows.length,...event.detail.records)
+   updateButton()
+   tags.replaceChildren();status.replaceChildren()
+   options(tags,'tag','全部卖点');options(status,'status','全部证据')
+   if(panel.open)refresh()
+ })
+ function display(p,active){
+   for(const row of list.children)row.setAttribute('aria-pressed',row===active?'true':'false')
+   details.replaceChildren();details.scrollTop=0
+   if(!p){
+     add(details,'h3','','暂无匹配的卖点')
+     add(details,'div','sp-meta',rows.length?'可更改筛选条件，或重置后查看全部。':'可从品类目录旁的放大镜检索食材。')
+     return
+   }
+   const line=add(details,'div','sp-line')
+   add(line,'span','sp-badge',p.tag)
+   add(line,'span','sp-meta',p.scope+'  ·  '+p.status)
+   add(details,'h3','',p.food)
+   add(details,'div','sp-meta',p.subject)
+   add(details,'div','sp-fact',p.statement)
+   add(details,'div','sp-quote',p.quote)
+   add(details,'div','sp-meta',[p.source,p.published||'未标发布日期',p.locator].filter(Boolean).join('  ·  '))
+   if(p.checked)add(details,'div','sp-meta',(p.status==='预存摘录'?'摘录日期 ':'核对日期 ')+p.checked)
+   const next=add(details,'div','sp-callout')
+   add(next,'b','','采购前核对')
+   const hint={'预存摘录':'本轮程序未能读取该页，以下线索来自此前摘录。','关系待核':'原文有提及，具体关系仍待确认。','历史公告':'仅反映当期名单。'}[p.status]||''
+   add(next,'div','',hint+p.note)
+   const actions=add(details,'div','sp-line')
+   link(actions,p.url)
+   const draft=[p.food,p.subject===p.food?'':p.subject,p.tag,'查产地、生产主体和近期供货来源'].filter(Boolean).join(' ').slice(0,240)
+   const path=typeof matchPath==='function'&&p.food?matchPath(p.food).slice(0,3):[]
+   const drill=add(actions,'button','sp-go',path.length?'检索所在分区':'查看追查词')
+   drill.onclick=()=>{
+     if(path.length){
+       panel.close()
+       openBranchSearch(path)
+     }else{
+       let box=byId('spDraft')
+       if(!box){
+         box=add(details,'input','')
+         box.id='spDraft';box.readOnly=true;box.value=draft
+         box.setAttribute('aria-label','复制追查词')
+         box.style.cssText='width:100%;margin-top:12px'
+       }
+       box.select();box.scrollIntoView({block:'nearest'})
+     }
+   }
+ }
+ function refresh(){
+   const terms=query.value.trim().toLowerCase().split(/\s+/)
+   const seen=rows.filter(p=>(!tags.value||tags.value===p.tag)&&(!status.value||status.value===p.status)&&terms.every(t=>[p.food,p.subject,p.tag,p.quote,p.statement,p.source].some(s=>s.toLowerCase().includes(t))))
+   list.replaceChildren();list.scrollTop=0
+   byId('spSummary').textContent='匹配 '+seen.length+' 条线索，涉及 '+new Set(seen.map(p=>p.food)).size+' 个食材名称。卖点按原文归属，到货品质需另行核样。'
+   for(const p of seen){
+     const row=add(list,'button','sp-row')
+     add(row,'span','',p.tag+'  ·  '+p.status)
+     add(row,'b','',p.food)
+     add(row,'span','',p.subject)
+     row.onclick=()=>display(p,row)
+   }
+   display(seen[0],list.firstChild)
+ }
+ const checks=byId('spChecks'),log=byId('spLog')
+ checks.hidden=!payload.checks.length
+ byId('spFootText').textContent=checks.hidden?'仅展示可回查正文的线索。':'固定来源核对于 '+payload.date+'  ·  '+payload.checks.filter(c=>!c.error).length+' / '+payload.checks.length+' 页直读有结果'
+ for(const c of payload.checks){
+   const box=add(log,'div','sp-line sp-logrow'),txt=add(box,'div','')
+   add(txt,'b','',new URL(c.url).hostname+'  ·  '+c.mode+'  ·  '+(c.count||0)+' 条')
+   add(txt,'div','sp-meta',[c.checked,c.error||'正文匹配'].join('  ·  '))
+   link(box,c.url)
+ }
+ checks.onclick=()=>{
+   log.hidden=!log.hidden
+   byId('spFilters').hidden=byId('spGrid').hidden=!log.hidden
+   checks.textContent=log.hidden?'来源检查':'返回卖点'
+ }
+ query.oninput=tags.onchange=status.onchange=refresh
+ byId('spReset').onclick=()=>{query.value=tags.value=status.value='';refresh()}
+ button.onclick=()=>{refresh();panel.showModal()}
+ byId('spClose').onclick=()=>panel.close()
+ panel.addEventListener('keydown',e=>e.stopPropagation())
+ if(payload.auto||location.hash==='#selling')button.click()
+})()
+</script>
